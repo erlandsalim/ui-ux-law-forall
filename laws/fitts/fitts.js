@@ -1,0 +1,223 @@
+// Fitts's law tap test. Measures time from the start circle to each target,
+// counts misses, fits T = a + b * log2(D/W + 1), and plots the taps.
+(() => {
+  const $ = s => document.querySelector(s);
+  const t = (k, v) => window.i18n.t(k, v);
+  const CONDS = ['link', 'btn', 'chip', 'full'];
+  const COLOR = { link: 'var(--s1)', btn: 'var(--s2)', chip: 'var(--s3)', full: 'var(--s4)' };
+  const EACH = 3;
+  const EX = { a: 200, b: 150 }; // example numbers before the user has data
+
+  const phone = $('#phone'), go = $('#go'), status = $('#status'), prog = $('#prog');
+  const targets = Object.fromEntries(CONDS.map(c => [c, phone.querySelector(`.tg[data-c="${c}"]`)]));
+  const g24 = $('#g24'), g44 = $('#g44');
+
+  let trials = [], idx = -1, phase = 'idle', t0 = 0, misses = 0, startPt = null;
+  let results = [], fit = null, device = 'mouse';
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const round = (v, d = 0) => Number(v.toFixed(d));
+  const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
+
+  function setStatus() {
+    if (phase === 'idle') status.textContent = t('idle');
+    else if (phase === 'ready') status.textContent = t('tapStart', { n: idx + 1, total: trials.length });
+    else if (phase === 'aim') status.textContent = t('tapTarget');
+    else status.textContent = t('done');
+  }
+
+  function hideTargets() {
+    CONDS.forEach(c => targets[c].classList.remove('on'));
+    g24.classList.remove('on'); g44.classList.remove('on');
+  }
+
+  function start() {
+    trials = shuffle(CONDS.flatMap(c => Array(EACH).fill(c)));
+    idx = -1; results = [];
+    phone.classList.add('live');
+    $('#startBtn').hidden = true;
+    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    next();
+  }
+
+  function next() {
+    idx++;
+    prog.style.width = (idx / trials.length * 100) + '%';
+    hideTargets();
+    if (idx >= trials.length) return finish();
+    phase = 'ready';
+    go.classList.add('on');
+    setStatus();
+  }
+
+  function aim(e) {
+    startPt = center(go);
+    go.classList.remove('on');
+    const el = targets[trials[idx]];
+    el.classList.add('on');
+    placeGuides(el);
+    misses = 0;
+    phase = 'aim';
+    t0 = e.timeStamp || performance.now();
+    setStatus();
+  }
+
+  function placeGuides(el) {
+    const p = phone.getBoundingClientRect(), c = center(el);
+    const bw = parseFloat(getComputedStyle(phone).borderLeftWidth) || 0;
+    [[g24, 24], [g44, 44]].forEach(([g, s]) => {
+      g.style.width = g.style.height = s + 'px';
+      g.style.left = (c.x - p.left - bw - s / 2) + 'px';
+      g.style.top = (c.y - p.top - bw - s / 2) + 'px';
+      g.classList.add('on');
+    });
+  }
+
+  function hit(e, el) {
+    const mt = (e.timeStamp || performance.now()) - t0;
+    const c = center(el);
+    const D = Math.hypot(c.x - startPt.x, c.y - startPt.y);
+    const W = Math.min(c.w, c.h);
+    device = e.pointerType || 'mouse';
+    results.push({ c: el.dataset.c, mt, misses, D, W, ID: Math.log2(D / W + 1) });
+    next();
+  }
+
+  function miss(e) {
+    misses++;
+    const p = phone.getBoundingClientRect();
+    const bw = parseFloat(getComputedStyle(phone).borderLeftWidth) || 0;
+    const m = document.createElement('div');
+    m.className = 'miss';
+    m.style.left = (e.clientX - p.left - bw) + 'px';
+    m.style.top = (e.clientY - p.top - bw) + 'px';
+    phone.appendChild(m);
+    m.addEventListener('animationend', () => m.remove());
+  }
+
+  phone.addEventListener('pointerdown', e => {
+    if (phase === 'ready' && e.target.closest('#go')) { e.preventDefault(); aim(e); }
+    else if (phase === 'aim') {
+      e.preventDefault();
+      const el = e.target.closest('.tg.on');
+      if (el) hit(e, el); else miss(e);
+    }
+  });
+  $('#startBtn').addEventListener('click', start);
+  $('#again').addEventListener('click', start);
+  $('#guides').addEventListener('change', e => phone.classList.toggle('guides', e.target.checked));
+
+  // Least squares: mt = a + b * ID
+  function fitLine(rs) {
+    const n = rs.length;
+    const mx = rs.reduce((s, r) => s + r.ID, 0) / n, my = rs.reduce((s, r) => s + r.mt, 0) / n;
+    let sxy = 0, sxx = 0, syy = 0;
+    rs.forEach(r => { sxy += (r.ID - mx) * (r.mt - my); sxx += (r.ID - mx) ** 2; syy += (r.mt - my) ** 2; });
+    if (!sxx || !syy) return null;
+    const b = sxy / sxx, a = my - b * mx, r2 = (sxy * sxy) / (sxx * syy);
+    return { a, b, r2 };
+  }
+
+  const mean = (c, k = 'mt') => { const rs = results.filter(r => r.c === c); return rs.reduce((s, r) => s + r[k], 0) / (k === 'mt' ? rs.length : 1); };
+
+  function finish() {
+    phase = 'done';
+    phone.classList.remove('live');
+    $('#startBtn').hidden = false;
+    setStatus();
+    fit = fitLine(results);
+    if (fit && fit.b <= 0) fit = null;
+    $('#results').hidden = false;
+    renderResults();
+    renderCalc();
+    $('#resH').focus({ preventScroll: true });
+    $('#resH').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+  }
+
+  function renderResults() {
+    if (!results.length) return;
+    const full = mean('full'), link = mean('link');
+    $('#summary').textContent = full < link
+      ? t('sumFaster', { full: fmt(full), link: fmt(link), pct: Math.round((1 - full / link) * 100) })
+      : t('sumNot');
+
+    $('#stats').innerHTML = CONDS.map(c => `
+      <div class="stat"><div class="k"><i class="sw" style="background:${COLOR[c]}"></i>${t('c_' + c)}</div>
+      <div class="v num">${t('ms', { v: fmt(mean(c)) })}</div>
+      <div class="k">${t('avg')} · ${t('misses', { n: mean(c, 'misses') })}</div></div>`).join('');
+
+    $('#legend').innerHTML = CONDS.map(c => `<span><i style="background:${COLOR[c]}"></i>${t('c_' + c)}</span>`).join('')
+      + (fit ? `<span><i class="ln"></i>${t('fitLegend')}</span>` : '');
+
+    renderChart();
+
+    $('#fitNote').textContent = fit
+      ? t('fitOk', { a: fmt(fit.a), b: fmt(fit.b), r2: Math.round(fit.r2 * 100), dev: t('dev_' + (['touch', 'pen'].includes(device) ? device : 'mouse')) })
+      : t('fitBad');
+
+    $('#table').innerHTML = `<table><thead><tr><th>${t('thN')}</th><th>${t('thT')}</th><th class="r">${t('thD')}</th><th class="r">${t('thW')}</th><th class="r">${t('thID')}</th><th class="r">${t('thMT')}</th><th class="r">${t('thM')}</th></tr></thead><tbody>`
+      + results.map((r, i) => `<tr><td>${i + 1}</td><td>${t('c_' + r.c)}</td><td class="r num">${fmt(r.D)}</td><td class="r num">${fmt(r.W)}</td><td class="r num">${round(r.ID, 2)}</td><td class="r num">${fmt(r.mt)}</td><td class="r num">${r.misses}</td></tr>`).join('')
+      + '</tbody></table>';
+  }
+
+  function nice(v) { const p = 10 ** Math.floor(Math.log10(v)); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+
+  function renderChart() {
+    const box = $('#chart'), W = Math.max(300, Math.round(box.clientWidth || 640)), H = W < 500 ? 260 : 320, L = 56, R = 16, T = 12, B = 44;
+    const xMax = Math.ceil(Math.max(...results.map(r => r.ID)) + 0.5);
+    const yStep = nice(Math.max(...results.map(r => r.mt)) / 4), yMax = yStep * Math.ceil(Math.max(...results.map(r => r.mt)) / yStep);
+    const x = v => L + v / xMax * (W - L - R), y = v => H - B - v / yMax * (H - T - B);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('axX')} / ${t('axY')}">`;
+    for (let v = 0; v <= yMax + 1e-9; v += yStep) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    for (let v = 0; v <= xMax; v++) s += `<text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`;
+    s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${t('axX')}</text>`;
+    s += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${t('axY')}</text>`;
+    if (fit) {
+      const ids = results.map(r => r.ID), x0 = Math.min(...ids) - 0.3, x1 = Math.max(...ids) + 0.3;
+      const cl = v => Math.max(0, Math.min(yMax, v));
+      s += `<line class="fit" x1="${x(x0)}" y1="${y(cl(fit.a + fit.b * x0))}" x2="${x(x1)}" y2="${y(cl(fit.a + fit.b * x1))}"/>`;
+    }
+    results.forEach((r, i) => {
+      const tip = t('tipDot', { c: t('c_' + r.c), mt: fmt(r.mt), id: round(r.ID, 2) });
+      s += `<circle class="dot" tabindex="0" r="6" cx="${x(r.ID)}" cy="${y(r.mt)}" fill="${COLOR[r.c]}" data-tip="${tip}" aria-label="${tip}"><title>${tip}</title></circle>`;
+    });
+    s += '</svg><div class="tip" id="tip"></div>';
+    box.innerHTML = s;
+    const tipEl = box.querySelector('#tip');
+    const show = el => {
+      const b = box.getBoundingClientRect(), c = el.getBoundingClientRect();
+      tipEl.textContent = el.dataset.tip;
+      tipEl.style.left = (c.left + c.width / 2 - b.left) + 'px';
+      tipEl.style.top = (c.top - b.top) + 'px';
+      tipEl.style.display = 'block';
+    };
+    box.querySelectorAll('.dot').forEach(d => {
+      d.querySelector('title').remove(); // custom tooltip replaces the native one
+      ['pointerenter', 'focus'].forEach(ev => d.addEventListener(ev, () => show(d)));
+      ['pointerleave', 'blur'].forEach(ev => d.addEventListener(ev, () => { tipEl.style.display = 'none'; }));
+    });
+  }
+
+  function renderCalc() {
+    const w = +$('#w').value, d = +$('#d').value;
+    const id = Math.log2(d / w + 1), m = fit || EX;
+    $('#wv').textContent = w + ' px';
+    $('#dv').textContent = d + ' px';
+    $('#idv').textContent = t('bits', { v: round(id, 2) });
+    $('#tv').textContent = t('ms', { v: fmt(m.a + m.b * id) });
+    $('#cSrc').textContent = fit ? t('srcYou') : t('srcEx');
+    const h = Math.min(w, 64);
+    $('#calcSvg').innerHTML = `<circle cx="20" cy="40" r="8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>`
+      + `<line x1="28" y1="40" x2="${20 + d - w / 2}" y2="40" stroke="var(--line)" stroke-width="2"/>`
+      + `<rect x="${20 + d - w / 2}" y="${40 - h / 2}" width="${w}" height="${h}" rx="6" fill="var(--accent)"/>`;
+  }
+  $('#w').addEventListener('input', renderCalc);
+  $('#d').addEventListener('input', renderCalc);
+
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => results.length && phase === 'done' && renderChart(), 150); });
+  document.addEventListener('langchange', () => { setStatus(); renderResults(); renderCalc(); });
+  setStatus();
+  renderCalc();
+})();

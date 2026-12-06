@@ -1,0 +1,29 @@
+/* Motion and color tokens, shared with erlandsalim/micro-interactions-library. */
+:root{
+  /* Durations */
+  --dur-instant:100ms;  /* press, color change on hover */
+  --dur-fast:150ms;     /* hover, small menus, label moves */
+  --dur-base:220ms;     /* toggles, checkboxes, tabs, exits */
+  --dur-slow:300ms;     /* toasts, sheets, modals entering */
+  --dur-slower:450ms;   /* large panels, page-level moves */
+  --dur-spin:700ms;     /* one spinner rotation */
+  --dur-count:600ms;    /* number count-up */
+
+  /* Easing */
+  --ease-out:cubic-bezier(.2,.8,.2,1);      /* things entering */
+  --ease-in:cubic-bezier(.4,0,1,1);         /* things leaving */
+  --ease-move:cubic-bezier(.4,0,.2,1);      /* things moving on screen */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1); /* reactions only */
+
+  /* Colors: map these to your design system */
+  color-scheme:light dark;
+  --ink:light-dark(#141517,#eceef0);   --muted:light-dark(#5c6168,#a3a8ae);
+  --panel:light-dark(#ffffff,#24272b); --well:light-dark(#e3e6e9,#30343a);
+  --line:light-dark(#d5d8dc,#33373c);  --track:light-dark(#b9bec4,#4d5259);
+  --accent:light-dark(#ff4f00,#ff6a26);
+  --ok:light-dark(#1b7f4b,#4cc489);    --ok-bg:light-dark(#e3f4ea,#173a28);
+  --err:light-dark(#c4281c,#ff7b6e);   --err-bg:light-dark(#fdeceb,#3d1a17);
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-slower:1ms;--dur-count:1ms;--dur-spin:1400ms}
+}
