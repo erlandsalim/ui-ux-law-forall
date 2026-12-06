@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitts's law · UX laws for all</title>
+<meta name="description" content="Measure your own taps and see Fitts's law in your data. Example: the pay button on a loan bill screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Fitts's law</h1>
+      <p class="law" data-i18n="law">The time to tap a target depends on two things: its distance and its size. A big target that is near is fast to tap. A small target that is far is slow to tap.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">The phone shows a loan bill. The test shows one pay control at a time. Each control has a different size and position.</p>
+    <p data-i18n="try2">Tap the circle first. Then tap the pay control as fast as you can. Do this 12 times. For the best result, use your phone and your thumb.</p>
+
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="scr" aria-hidden="true">
+          <div class="bar" data-i18n="scrBar">Bill</div>
+          <div class="card">
+            <div class="k" data-i18n="scrDue">Amount due</div>
+            <div class="amt num">Rp1.250.000</div>
+            <div class="k" data-i18n="scrDate">Due on 15 December</div>
+          </div>
+          <div class="hist">
+            <div class="k" style="border:0;padding-bottom:4px" data-i18n="scrHist">Previous payments</div>
+            <div><span data-i18n="scrNov">November</span><span class="num">Rp1.250.000</span></div>
+            <div><span data-i18n="scrOct">October</span><span class="num">Rp1.250.000</span></div>
+            <div><span data-i18n="scrSep">September</span><span class="num">Rp1.250.000</span></div>
+          </div>
+        </div>
+        <button type="button" class="tg link" data-c="link" tabindex="-1" data-i18n="pay">Pay</button>
+        <button type="button" class="tg btn" data-c="btn" tabindex="-1" data-i18n="pay">Pay</button>
+        <button type="button" class="tg chip" data-c="chip" tabindex="-1" data-i18n="pay">Pay</button>
+        <button type="button" class="tg full" data-c="full" tabindex="-1" data-i18n="payBill">Pay bill</button>
+        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Tap here</button>
+        <div class="guide" id="g24"></div><div class="guide" id="g44"></div>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <label class="opt"><input type="checkbox" id="guides"> <span data-i18n="guides">Show the 24 px and 44 px minimum sizes</span></label>
+        <p class="k" data-i18n="kbd">This test needs a touch screen, a mouse or a trackpad. Your taps stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="stats" id="stats"></div>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart"></div>
+      <p class="k" id="fitNote"></p>
+      <details>
+        <summary data-i18n="tableS">Show all taps as a table</summary>
+        <div id="table"></div>
+      </details>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">The formula</h2>
+    <div class="formula">
+      <div class="mono">T = a + b × log₂(D / W + 1)</div>
+      <dl>
+        <dt>T</dt><dd data-i18n="fT">the time to tap the target</dd>
+        <dt>D</dt><dd data-i18n="fD">the distance from the start point to the center of the target</dd>
+        <dt>W</dt><dd data-i18n="fW">the width of the target (on a screen, use the smaller side)</dd>
+        <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from measured taps. They change for each person and device.</dd>
+        <dt>log₂(D/W+1)</dt><dd data-i18n="fID">the difficulty of the target, in bits. A larger number means a harder target.</dd>
+      </dl>
+    </div>
+    <p class="k" data-i18n="fNote">This is the version that most HCI research uses (MacKenzie, 1992). Paul Fitts first wrote it in 1954 with 2D / W in place of D / W + 1.</p>
+
+    <h2 data-i18n="cH">Change the size and the distance</h2>
+    <div class="calc">
+      <label><span data-i18n="cW">Width (W)</span><input type="range" id="w" min="12" max="120" value="44"><span class="num mono" id="wv"></span></label>
+      <label><span data-i18n="cD">Distance (D)</span><input type="range" id="d" min="40" max="560" value="300"><span class="num mono" id="dv"></span></label>
+      <svg id="calcSvg" viewBox="0 0 700 80" aria-hidden="true"></svg>
+      <div class="out">
+        <div><span class="k" data-i18n="cID">Difficulty</span><b class="num" id="idv"></b></div>
+        <div><span class="k" data-i18n="cT">Predicted time</span><b class="num" id="tv"></b></div>
+      </div>
+      <p class="k" id="cSrc" style="margin:8px 0 0"></p>
+    </div>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">Cash App opens on a large number pad. Its Pay and Request buttons are wide and sit near the thumb. The main task needs no small targets.</p>
+    <p data-i18n="real2">Many bill and loan screens put the pay action in a fixed, full-width button at the bottom. An older pattern is a small text link at the top right. The test above compares these patterns on the same screen.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Make the main action big. For example, use a full-width "Pay bill" button.</li>
+      <li data-i18n="do2">Put the main action near the hand. On a phone, this is often the lower part of the screen.</li>
+      <li data-i18n="do3">Make each target at least 24 × 24 CSS px. This is the WCAG 2.2 AA minimum. 44 × 44 px is better (WCAG AAA and Apple). Material Design uses 48 × 48 dp.</li>
+      <li data-i18n="do4">Keep space between actions that do different things. "Pay" and "Cancel" must not touch.</li>
+      <li data-i18n="do5">Do not make a dangerous action easy to hit by accident. "Close account" does not need a big button.</li>
+      <li data-i18n="do6">Connect each label to its control. Then a tap on the label also selects the checkbox or the field.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">The law predicts time. It does not predict errors. On a touch screen, the finger covers the target, so misses are often the bigger problem.</li>
+      <li data-i18n="lim2">The law does not tell you which action is correct. A big button for the wrong action is still wrong.</li>
+      <li data-i18n="lim3">"Thumb zone" maps are a guide, not a rule. People change how they hold the phone. In research, taps near the center of the screen are the most accurate.</li>
+      <li data-i18n="lim4">This test has only 12 taps, and the first taps are often slow. Your line is an estimate, not an exact value.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. <i>Journal of Experimental Psychology</i>, 47(6), 381–391.</li>
+      <li>MacKenzie, I. S. (1992). Fitts' law as a research and design tool in human-computer interaction. <i>Human-Computer Interaction</i>, 7(1), 91–139.</li>
+      <li>Bi, X., Li, Y., &amp; Zhai, S. (2013). FFitts law: Modeling finger touch with Fitts' law. <i>CHI 2013</i>.</li>
+      <li>Hoober, S. (2017). <a href="https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php">Design for fingers, touch, and people, part 1</a>. UXmatters.</li>
+      <li>W3C (2023). <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">WCAG 2.2, Success Criterion 2.5.8: Target Size (Minimum)</a>.</li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 2. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.fitts.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="fitts.js"></script>
+</body>
+</html>

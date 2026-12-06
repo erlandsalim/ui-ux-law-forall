@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX laws for all</title>
+<meta name="description" content="Try the laws of UX on yourself. Each demo measures what you do and shows it next to what the law predicts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="./" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Test the laws of UX on yourself</h1>
+      <p data-i18n="lead">Each demo measures what you do. Then it shows your result next to what the law predicts. The examples come from fintech apps that people use today.</p>
+    </section>
+
+    <ul class="laws">
+      <li><a href="laws/fitts/" data-keep-lang><b data-i18n="fitts">Fitts's law</b><span class="k" data-i18n="fittsD">Big, near targets are faster to tap. Measure your own taps.</span></a></li>
+      <li><div class="soon"><b data-i18n="hick">Hick's law</b><span class="k" data-i18n="hickD">More choices, slower reaction. Coming soon.</span></div></li>
+      <li><div class="soon"><b data-i18n="jakob">Jakob's law</b><span class="k" data-i18n="jakobD">People expect your app to work like other apps. Coming soon.</span></div></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">Based on ideas from Jon Yablonski, <i>Laws of UX</i> (O'Reilly, 2020), and the research that it cites. All text and examples here are our own. Nothing you do on this site is sent or stored.</p>
+  </footer>
+</div>
+<script>
+window.I18N = {
+  en: {},
+  id: {
+    title: 'Hukum UX untuk semua',
+    site: 'Hukum UX untuk semua',
+    h1: 'Uji hukum UX pada diri Anda sendiri',
+    lead: 'Setiap demo mengukur apa yang Anda lakukan. Lalu demo menampilkan hasil Anda di samping prediksi hukumnya. Contohnya berasal dari aplikasi fintech yang dipakai orang saat ini.',
+    fitts: 'Hukum Fitts',
+    fittsD: 'Target yang besar dan dekat lebih cepat diketuk. Ukur ketukan Anda sendiri.',
+    hick: 'Hukum Hick',
+    hickD: 'Makin banyak pilihan, makin lambat reaksi. Segera hadir.',
+    jakob: 'Hukum Jakob',
+    jakobD: 'Orang berharap aplikasi Anda bekerja seperti aplikasi lain. Segera hadir.',
+    foot: 'Berdasarkan gagasan dari Jon Yablonski, <i>Laws of UX</i> (O\'Reilly, 2020), dan riset yang dikutipnya. Semua teks dan contoh di sini adalah buatan kami sendiri. Tidak ada aktivitas Anda di situs ini yang dikirim atau disimpan.'
+  }
+};
+</script>
+<script src="assets/i18n.js"></script>
+</body>
+</html>
