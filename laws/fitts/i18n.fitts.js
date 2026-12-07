@@ -24,7 +24,7 @@ window.I18N = {
     title: 'Hukum Fitts · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Fitts',
-    law: 'Waktu untuk mengetuk sebuah target bergantung pada dua hal: jaraknya dan ukurannya. Target yang besar dan dekat cepat diketuk. Target yang kecil dan jauh lambat diketuk.',
+    law: 'Waktu untuk mencapai sebuah target bergantung pada jarak dan ukurannya. Jadi elemen yang penting harus besar, dekat dengan jangkauan pengguna, dan mudah terlihat. Tata letak, jarak antarelemen, kontras warna dan posisi membantu hal ini.',
     tryH: 'Coba sendiri',
     try1: 'Ponsel ini menampilkan tagihan pinjaman. Tes menampilkan satu tombol bayar setiap kali. Setiap tombol punya ukuran dan posisi yang berbeda.',
     try2: 'Ketuk lingkaran terlebih dulu. Lalu ketuk tombol bayar secepat mungkin. Ulangi 12 kali. Untuk hasil terbaik, gunakan ponsel dan ibu jari Anda.',

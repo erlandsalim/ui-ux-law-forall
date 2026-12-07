@@ -12,17 +12,18 @@ window.I18N = {
     sumNot: 'In this test, the calculator keypad was not slower for you. Do you use a calculator or a number pad a lot?',
     sumErr: 'Wrong keys: {p} on the phone keypad, {c} on the calculator keypad.',
     axX: 'Time for one PIN (seconds)',
-    tipAvg: 'Average: {s} s', tipOne: 'One PIN: {s} s'
+    tipAvg: 'Average: {s} s', tipOne: 'One PIN: {s} s',
+    hint: 'Test PIN: {v}'
   },
   id: {
     title: 'Hukum Jakob · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Jakob',
-    law: 'Setiap hari orang memakai banyak aplikasi lain. Jadi mereka berharap aplikasi Anda bekerja seperti aplikasi-aplikasi itu. Jika begitu, mereka tidak perlu belajar lagi.',
+    law: 'Pengguna menghabiskan sebagian besar waktunya di situs dan aplikasi lain. Jadi mereka berharap produk Anda bekerja seperti produk yang sudah mereka kenal. Pola yang sudah dikenal, misalnya tata letak toko online pada umumnya, mengurangi usaha untuk mempelajari tampilan baru.',
     tryH: 'Coba sendiri',
     try1: 'E-wallet di Indonesia meminta PIN 6 digit pada keypad ponsel, dengan 1 2 3 di atas. Kalkulator menaruh 7 8 9 di atas. Angkanya sama. Hanya urutannya yang berubah.',
     try2: 'Ketik 6 PIN. Sebagian memakai keypad ponsel, dan sebagian memakai keypad kalkulator. Ketik secepat mungkin.',
-    scrTitle: 'Masukkan PIN Anda', goTxt: 'Tampilkan PIN',
+    scrTitle: 'Konfirmasi pembayaran', scrTo: 'Bayar ke Toko Sinar', scrPin: 'Masukkan 6 digit PIN Anda', hint: 'PIN uji: {v}', goTxt: 'Tampilkan PIN',
     start: 'Mulai tes', note: 'Ketukan Anda tetap di perangkat ini.',
     resH: 'Hasil Anda', again: 'Ulangi tes',
     chartKey: 'Batang adalah waktu rata-rata Anda. Setiap titik adalah satu PIN.',
