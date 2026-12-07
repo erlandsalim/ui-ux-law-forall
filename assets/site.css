@@ -71,13 +71,13 @@ footer{margin:64px 0 40px;padding-top:16px;border-top:1px solid var(--line);font
 .scr .bar{font-weight:500;font-size:17px;height:20px;line-height:20px}
 .scr .card{margin-top:28px;padding:16px;border-radius:12px;background:var(--stage)}
 .scr .card .amt{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:2px 0}
-.scr .hist{margin-top:24px;font-size:14px}
+.scr .hist{margin-top:56px;font-size:14px}
 .scr .hist div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .tg{position:absolute;display:none;align-items:center;justify-content:center;border:0;padding:0;font:inherit;cursor:pointer;color:var(--ink);background:none}
 .tg.on{display:flex}
 .tg.link{right:16px;top:20px;height:20px;padding:0 2px;font-size:15px;font-weight:500;color:var(--accent);text-decoration:underline}
 .tg.btn{right:12px;top:8px;width:44px;height:44px;border-radius:22px;background:var(--accent);color:#fff;font-size:12px;font-weight:500}
-.tg.chip{left:16px;top:232px;height:24px;padding:0 12px;border-radius:12px;border:1px solid var(--ink);font-size:13px}
+.tg.chip{left:16px;top:198px;height:24px;padding:0 12px;border-radius:12px;border:1px solid var(--ink);font-size:13px}
 .tg.full{left:16px;right:16px;bottom:16px;height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:500}
 .go{position:absolute;left:50%;top:380px;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px dashed var(--ink);background:var(--panel);display:none;align-items:center;justify-content:center;font-size:12px;line-height:1.2;text-align:center;cursor:pointer;color:var(--ink)}
 .go.on{display:flex}
@@ -120,28 +120,56 @@ td.r,th.r{text-align:right}
 .calc .out b{display:block;font-size:22px;font-weight:500}
 .calc svg{display:block;width:100%;height:auto;margin-top:12px}
 
-/* Hick's law: tenor chips */
-.phone.hk .go,.phone.jk .go{top:auto;bottom:48px;margin-top:0}
-.hk-head,.jk-head{position:absolute;left:16px;right:16px;top:20px}
-.hk-ask{font-size:22px;font-weight:500;letter-spacing:-.02em;min-height:34px;margin-top:4px}
-.hk-chips{position:absolute;left:16px;right:16px;top:116px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hk-chip{height:52px;border:1px solid var(--line);border-radius:12px;background:var(--stage);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
-.hk-chip{display:flex;align-items:center;justify-content:center}
-.hk-chips.idle,.jk-keys.idle{opacity:.45;pointer-events:none}
-.hk-chip.ok{border-color:var(--ok);background:var(--ok-bg)}
-.hk-chip.bad{border-color:var(--err);background:var(--err-bg)}
 
-/* Jakob's law: PIN keypad */
-.jk-head{text-align:center}
-.jk-pin{font-size:24px;letter-spacing:.08em;min-height:36px;margin-top:8px}
-.jk-dots{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.jk-dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);transition:background var(--dur-instant) var(--ease-out)}
-.jk-dots i.on{background:var(--ink)}
-.jk-keys{position:absolute;left:24px;right:24px;bottom:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+/* App screens for Hick and Jakob. Components from micro-interactions-library:
+   Button press (.mi-press), Filter option highlight (.mi-opts), OTP code input (.mi-otp). */
+.mi-press{transition:transform var(--dur-instant) var(--ease-out)}
+.mi-press:active{transform:scale(.96)}
+.mi-opts{margin:0;padding:4px;list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:7px;cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
+.mi-opt:hover{background:var(--well)}
+.mi-opt .n{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mi-opt .ck{width:18px;height:18px;flex:none;border:1.5px solid var(--track);border-radius:50%;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.mi-opt[aria-selected=true] .ck{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
+.mi-opt.is-bad{background:var(--err-bg)}
+.mi-opt.is-bad .ck{border-color:var(--err)}
+.mi-otp{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,40px));gap:8px;justify-content:center}
+.mi-otp span{height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:22px;font-weight:500;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.mi-otp span.is-cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mi-otp span.is-fill{animation:mi-in var(--dur-fast) var(--ease-spring)}
+.mi-otp span.is-fill::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+@keyframes mi-in{from{transform:scale(.8)}}
+.mi-otp[data-st=err] span{border-color:var(--err)}
+.mi-otp.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
+@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.mi-otp.mi-shake,.mi-otp span.is-fill{animation:none}}
+
+.app-bar{position:absolute;left:16px;right:16px;top:16px;display:flex;align-items:center;gap:10px;height:28px;font-weight:500;font-size:17px}
+.app-bar .back{font-size:26px;line-height:1;color:var(--muted)}
+.app-cta{position:absolute;left:16px;right:16px;bottom:16px;height:52px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.app-cta.off{background:var(--well);color:var(--muted);cursor:default}
+.app-cta.off:active{transform:none}
+
+/* Hick: tenor list */
+.hk-sum{position:absolute;left:16px;right:16px;top:60px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:var(--stage)}
+.hk-sum b{font-weight:500;font-size:17px}
+.hk-ask{position:absolute;left:16px;top:124px;height:30px;line-height:30px;padding:0 12px;border-radius:15px;background:var(--well);font-size:14px;font-weight:500}
+.hk-ask:empty{display:none}
+.hk-list{position:absolute;left:16px;right:16px;top:164px}
+.hk-list:empty{display:none}
+.hk-list.idle{pointer-events:none}
+
+/* Jakob: PIN pad */
+.jk-pay{position:absolute;left:16px;right:16px;top:60px;text-align:center}
+.jk-pay .amt{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.jk-lbl{position:absolute;left:16px;right:16px;top:134px;text-align:center}
+.jk-boxes{position:absolute;left:16px;right:16px;top:162px}
+.jk-hint{position:absolute;left:50%;top:224px;transform:translateX(-50%);height:28px;line-height:28px;padding:0 12px;border-radius:14px;background:var(--well);font-size:14px;white-space:nowrap}
+.jk-hint:empty{display:none}
+.jk-keys{position:absolute;left:24px;right:24px;bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .jk-keys.off{visibility:hidden}
-.jk-key{height:64px;border:0;border-radius:32px;background:var(--stage);color:var(--ink);font:inherit;font-size:24px;cursor:pointer}
-.jk-key.hit{animation:press var(--dur-base) var(--ease-out)}
-.jk-key.bad{animation:shake var(--dur-slow) var(--ease-out);background:var(--err-bg)}
-@keyframes press{50%{background:var(--well)}}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){.jk-key.bad{animation:none}}
+.jk-keys.idle{opacity:.45;pointer-events:none}
+.jk-key{height:56px;border:0;border-radius:28px;background:none;color:var(--ink);font:inherit;font-size:26px;cursor:pointer}
+.jk-key:hover{background:var(--stage)}
+.jk-key.bad{background:var(--err-bg)}
+.phone.jk .app-cta[hidden],.phone.hk .app-cta[hidden]{display:none}

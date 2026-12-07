@@ -8,7 +8,7 @@
   const COLOR = { phone: 'var(--s1)', calc: 'var(--s2)' };
   const EACH = 3;
 
-  const phone = $('#phone'), go = $('#go'), keys = $('#keys'), pinEl = $('#pin'), dots = [...document.querySelectorAll('#dots i')];
+  const phone = $('#phone'), go = $('#go'), keys = $('#keys'), pinEl = $('#pin'), dots = [...document.querySelectorAll('#dots span')];
   const status = $('#status'), prog = $('#prog');
   let trials = [], idx = -1, phase = 'idle', t0 = 0, pin = '', pos = 0, errs = 0, results = [];
 
@@ -21,7 +21,10 @@
     status.textContent = phase === 'idle' ? t('idle')
       : phase === 'ready' ? t('ready', { n: idx + 1, total: trials.length, kp: t('kp_' + trials[idx]) })
       : phase === 'type' ? t('type') : t('done');
+    go.hidden = phase !== 'ready';
   }
+  const box = $('#dots');
+  function paintDots() { dots.forEach((d, i) => { d.className = i < pos ? 'is-fill' : (i === pos && phase === 'type' ? 'is-cur' : ''); }); }
 
   function drawKeys(k) {
     keys.innerHTML = LAYOUT[k].map(d => d === null ? '<span></span>' : `<button type="button" class="jk-key num" tabindex="-1" data-d="${d}">${d}</button>`).join('');
@@ -40,23 +43,22 @@
   function next() {
     idx++;
     prog.style.width = (idx / trials.length * 100) + '%';
-    pinEl.textContent = ''; dots.forEach(d => d.className = '');
+    pinEl.textContent = ''; pos = 0; paintDots();
     if (idx >= trials.length) return finish();
     drawKeys(trials[idx]);
     keys.classList.remove('idle');
     keys.classList.add('off');
     phase = 'ready';
-    go.classList.add('on');
     setStatus();
   }
 
   function show(e) {
-    go.classList.remove('on');
     keys.classList.remove('off');
     pin = Array.from({ length: 6 }, () => Math.floor(Math.random() * 10)).join('');
-    pinEl.textContent = pin.split('').join(' ');
+    pinEl.textContent = t('hint', { v: pin.split('').join(' ') });
     pos = 0; errs = 0;
     phase = 'type';
+    paintDots();
     t0 = e.timeStamp || performance.now();
     setStatus();
   }
@@ -67,11 +69,9 @@
     const key = e.target.closest('.jk-key');
     if (!key) return;
     e.preventDefault();
-    key.classList.remove('bad', 'hit'); void key.offsetWidth;
-    if (key.dataset.d === pin[pos]) {
-      key.classList.add('hit');
-      dots[pos].className = 'on';
+        if (key.dataset.d === pin[pos]) {
       pos++;
+      paintDots();
       if (pos === 6) {
         results.push({ k: trials[idx], ms: (e.timeStamp || performance.now()) - t0, errs });
         phase = 'wait';
@@ -80,6 +80,10 @@
     } else {
       errs++;
       key.classList.add('bad');
+      setTimeout(() => key.classList.remove('bad'), 300);
+      box.classList.remove('mi-shake'); void box.offsetWidth;
+      box.classList.add('mi-shake'); box.dataset.st = 'err';
+      setTimeout(() => { box.classList.remove('mi-shake'); delete box.dataset.st; }, 320);
     }
   });
   $('#startBtn').addEventListener('click', start);
@@ -127,7 +131,7 @@
   }
 
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => phase === 'done' && results.length && renderChart(), 150); });
-  document.addEventListener('langchange', () => { setStatus(); renderResults(); });
+  document.addEventListener('langchange', () => { setStatus(); renderResults(); if (phase === 'type') pinEl.textContent = t('hint', { v: pin.split('').join(' ') }); });
   preview();
   setStatus();
 })();

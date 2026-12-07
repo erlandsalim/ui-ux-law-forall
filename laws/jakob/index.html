@@ -31,13 +31,13 @@
 
     <div class="stage">
       <div class="phone jk" id="phone">
-        <div class="jk-head">
-          <div class="k" data-i18n="scrTitle">Enter your PIN</div>
-          <div class="jk-pin num" id="pin"></div>
-          <div class="jk-dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Confirm payment</span></div>
+        <div class="jk-pay"><div class="k" data-i18n="scrTo">Pay to Toko Sinar</div><div class="amt num">Rp150.000</div></div>
+        <div class="jk-lbl k" data-i18n="scrPin">Enter your 6-digit PIN</div>
+        <div class="mi-otp jk-boxes" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="jk-hint num" id="pin"></div>
         <div class="jk-keys" id="keys"></div>
-        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Show PIN</button>
+        <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show PIN</button>
       </div>
 
       <div class="side">
@@ -83,6 +83,7 @@
     <ul class="src">
       <li>Nielsen, J. (2000). <a href="https://www.nngroup.com/articles/end-of-web-design/">End of web design</a>. Nielsen Norman Group.</li>
       <li>Gojek. <a href="https://www.gojek.com/help/gopay/apa-itu-pin-gopay">Apa itu PIN GoPay?</a></li>
+      <li>Andriana, M. (2021). <a href="https://sis.binus.ac.id/2021/04/02/laws-of-ux-heuristic/">Laws of UX – Heuristic</a>. Information System Laboratory, BINUS University.</li>
       <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 1. O'Reilly Media.</li>
     </ul>
   </main>

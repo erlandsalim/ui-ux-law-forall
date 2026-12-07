@@ -15,12 +15,17 @@
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
   const tenor = m => t(m === 1 ? 'month1' : 'months', { n: m });
+  const rp = v => 'Rp' + Math.round(v).toLocaleString('id-ID');
+  const monthly = m => Math.round(2400000 * (1 + 0.0175 * m) / m / 1000) * 1000; // example flat rate, 1.75% a month
+  const row = (m, tag) => `<li class="mi-opt" data-m="${m}"><span class="ck"></span><span class="lb">${tenor(m)}</span><span class="n">${t('perMo', { v: rp(monthly(m)) })}</span></li>`;
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
   function setStatus() {
     status.textContent = phase === 'idle' ? t('idle')
       : phase === 'ready' ? t('tapStart', { n: idx + 1, total: trials.length })
       : phase === 'aim' ? t('tapTarget') : t('done');
+    go.textContent = phase === 'ready' ? t('goTxt') : t('cta');
+    go.classList.toggle('off', phase !== 'ready');
   }
 
   function start() {
@@ -38,17 +43,15 @@
     chips.innerHTML = ''; ask.textContent = ''; chips.classList.remove('idle');
     if (idx >= trials.length) return finish();
     phase = 'ready';
-    go.classList.add('on');
     setStatus();
   }
 
   function show(e) {
-    go.classList.remove('on');
     const n = trials[idx];
     const opts = shuffle([...POOL]).slice(0, n).sort((a, b) => a - b);
     cur = { n, want: opts[Math.floor(Math.random() * n)] };
     ask.textContent = t('ask', { v: tenor(cur.want) });
-    chips.innerHTML = opts.map(m => `<button type="button" class="hk-chip" tabindex="-1" data-m="${m}">${tenor(m)}</button>`).join('');
+    chips.innerHTML = opts.map(m => row(m)).join('');
     phase = 'aim';
     t0 = e.timeStamp || performance.now();
     setStatus();
@@ -57,20 +60,20 @@
   phone.addEventListener('pointerdown', e => {
     if (phase === 'ready' && e.target.closest('#go')) { e.preventDefault(); show(e); return; }
     if (phase !== 'aim') return;
-    const chip = e.target.closest('.hk-chip');
+    const chip = e.target.closest('.mi-opt');
     if (!chip) return;
     e.preventDefault();
     const ok = +chip.dataset.m === cur.want;
     results.push({ n: cur.n, rt: (e.timeStamp || performance.now()) - t0, ok });
     phase = 'wait';
-    chip.classList.add(ok ? 'ok' : 'bad');
+    if (ok) chip.setAttribute('aria-selected', 'true'); else chip.classList.add('is-bad');
     setTimeout(next, ok ? 150 : 500);
   });
   $('#startBtn').addEventListener('click', start);
   $('#again').addEventListener('click', start);
 
   // Before and after the test: a sample screen with 4 common tenors.
-  function preview() { chips.innerHTML = [1, 3, 6, 12].map(m => `<span class="hk-chip" data-m="${m}">${tenor(m)}</span>`).join(''); chips.classList.add('idle'); }
+  function preview() { chips.innerHTML = [1, 3, 6, 12].map(m => row(m)).join(''); chips.classList.add('idle'); }
 
   function finish() {
     phase = 'done';
@@ -135,7 +138,7 @@
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => phase === 'done' && results.length && renderChart(), 150); });
   document.addEventListener('langchange', () => {
     setStatus(); renderResults();
-    if (phase === 'aim' || chips.classList.contains('idle')) { if (phase === 'aim') ask.textContent = t('ask', { v: tenor(cur.want) }); chips.querySelectorAll('.hk-chip').forEach(c => { c.textContent = tenor(+c.dataset.m); }); }
+    if (phase === 'aim' || chips.classList.contains('idle')) { if (phase === 'aim') ask.textContent = t('ask', { v: tenor(cur.want) }); chips.querySelectorAll('.mi-opt').forEach(c => { c.querySelector('.lb').textContent = tenor(+c.dataset.m); c.querySelector('.n').textContent = t('perMo', { v: rp(monthly(+c.dataset.m)) }); }); }
   });
   preview();
   setStatus();

@@ -27,16 +27,15 @@
 
     <h2 data-i18n="tryH">Try it</h2>
     <p data-i18n="try1">A paylater app asks you to pick a tenor (the number of months to pay). The phone shows 2, 4 or 8 tenor options.</p>
-    <p data-i18n="try2">Tap the circle. Then tap the tenor that the screen asks for, as fast as you can. Do this 12 times.</p>
+    <p data-i18n="try2">Tap "Show options". Then tap the tenor that the screen asks for, as fast as you can. Do this 12 times.</p>
 
     <div class="stage">
       <div class="phone hk" id="phone">
-        <div class="hk-head">
-          <div class="k" data-i18n="scrTitle">Choose a tenor</div>
-          <div class="hk-ask" id="ask" aria-live="off"></div>
-        </div>
-        <div class="hk-chips" id="chips"></div>
-        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Tap here</button>
+        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Choose a tenor</span></div>
+        <div class="hk-sum"><span class="k" data-i18n="scrTotal">Total to pay</span><b class="num">Rp2.400.000</b></div>
+        <div class="hk-ask" id="ask"></div>
+        <ul class="mi-opts hk-list" id="chips"></ul>
+        <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
       </div>
 
       <div class="side">
@@ -97,6 +96,7 @@
       <li>Scheibehenne, B., Greifeneder, R., &amp; Todd, P. M. (2010). <a href="https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html">Can there ever be too many options? A meta-analytic review of choice overload</a>. <i>Journal of Consumer Research</i>, 37(3), 409–425.</li>
       <li>Cermati. <a href="https://www.cermati.com/kartu-kredit/kredivo">Kredivo</a> (tenor options).</li>
       <li>Okezone (2026). <a href="https://economy.okezone.com/read/2026/05/30/11/3221544/10-menit-selesai-panduan-pembatalan-kredivo-saat-salah-pilih-tenor-cicilan?page=all">Panduan pembatalan Kredivo saat salah pilih tenor cicilan</a>.</li>
+      <li>Andriana, M. (2021). <a href="https://sis.binus.ac.id/2021/04/02/laws-of-ux-heuristic/">Laws of UX – Heuristic</a>. Information System Laboratory, BINUS University.</li>
       <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 3. O'Reilly Media.</li>
     </ul>
   </main>
