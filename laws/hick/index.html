@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hick's law · UX laws for all</title>
+<meta name="description" content="Measure how fast you pick a loan tenor from 2, 4 or 8 options, and see Hick's law in your own data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Hick's law</h1>
+      <p class="law" data-i18n="law">When there are more options, people need more time to pick one. But the time does not grow as fast as the number of options. Double the options, and you add only a small, fixed amount of time.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">A paylater app asks you to pick a tenor (the number of months to pay). The phone shows 2, 4 or 8 tenor options.</p>
+    <p data-i18n="try2">Tap the circle. Then tap the tenor that the screen asks for, as fast as you can. Do this 12 times.</p>
+
+    <div class="stage">
+      <div class="phone hk" id="phone">
+        <div class="hk-head">
+          <div class="k" data-i18n="scrTitle">Choose a tenor</div>
+          <div class="hk-ask" id="ask" aria-live="off"></div>
+        </div>
+        <div class="hk-chips" id="chips"></div>
+        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Tap here</button>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <p class="k" data-i18n="note">Your taps stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart"></div>
+      <p class="k" id="fitNote"></p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">The formula</h2>
+    <div class="formula">
+      <div class="mono">T = a + b × log₂(n + 1)</div>
+      <dl>
+        <dt>T</dt><dd data-i18n="fT">the time to pick one option</dd>
+        <dt>n</dt><dd data-i18n="fN">the number of options. Each option must be equally likely.</dd>
+        <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from measured times. They change for each person and task.</dd>
+      </dl>
+    </div>
+    <p class="k" data-i18n="fNote">The log part is why the curve gets flatter. From 2 to 4 options adds about the same time as from 4 to 8 options.</p>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">Kredivo, a paylater app in Indonesia, gives a short list of tenors, for example 30 days, 3, 6 or 12 months. Four clear options with simple labels are fast to pick.</p>
+    <p data-i18n="real2">But a fast pick is not always a good pick. Indonesian news sites publish guides about how to cancel a wrong tenor. A short list helps people act fast. It does not help them understand the cost.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Show the options that most people need. Put the rest behind "More options".</li>
+      <li data-i18n="do2">Put options in an order that people know, for example from short to long tenor.</li>
+      <li data-i18n="do3">Use labels that people can read fast. "6 months" is better than "Plan B".</li>
+      <li data-i18n="do4">For a money decision, show the total cost next to each option. Speed is not the goal here. Understanding is.</li>
+      <li data-i18n="do5">Do not pre-select the most expensive option to make the choice faster. That is a dark pattern.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">The law is about fast reactions to options that you already know. It is not about slow thinking, like comparing loan offers. That takes much longer, and the time grows faster.</li>
+      <li data-i18n="lim2">When people do not know the options, they read them one by one. Then the time grows in a straight line, not in a log curve (Landauer &amp; Nachbar, 1985).</li>
+      <li data-i18n="lim3">"Too many options make people buy less" is a different idea (choice overload). A review of 50 experiments found that the average effect was close to zero (Scheibehenne et al., 2010).</li>
+      <li data-i18n="lim4">Your time includes the move of your finger to the option. With 8 options, some options are farther away. That is Fitts's law, and it adds a little time.</li>
+      <li data-i18n="lim5">This test has only 12 taps. Your curve is an estimate.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Hick, W. E. (1952). On the rate of gain of information. <i>Quarterly Journal of Experimental Psychology</i>, 4(1), 11–26.</li>
+      <li>Hyman, R. (1953). Stimulus information as a determinant of reaction time. <i>Journal of Experimental Psychology</i>, 45(3), 188–196.</li>
+      <li>Landauer, T. K., &amp; Nachbar, D. W. (1985). Selection from alphabetic and numeric menu trees using a touch screen. <i>CHI '85</i>.</li>
+      <li>Scheibehenne, B., Greifeneder, R., &amp; Todd, P. M. (2010). <a href="https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html">Can there ever be too many options? A meta-analytic review of choice overload</a>. <i>Journal of Consumer Research</i>, 37(3), 409–425.</li>
+      <li>Cermati. <a href="https://www.cermati.com/kartu-kredit/kredivo">Kredivo</a> (tenor options).</li>
+      <li>Okezone (2026). <a href="https://economy.okezone.com/read/2026/05/30/11/3221544/10-menit-selesai-panduan-pembatalan-kredivo-saat-salah-pilih-tenor-cicilan?page=all">Panduan pembatalan Kredivo saat salah pilih tenor cicilan</a>.</li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 3. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.hick.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="hick.js"></script>
+</body>
+</html>

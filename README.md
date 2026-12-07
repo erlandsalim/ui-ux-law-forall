@@ -11,8 +11,8 @@ Every page is in English and Bahasa Indonesia. Use the EN / ID switch, or add `?
 | Law | Demo | Status |
 |---|---|---|
 | Fitts's law | Tap test on a loan bill screen. Plots your taps against the law. | Ready |
-| Hick's law | Reaction to more choices vs. a real loan-tenor decision. | Planned |
-| Jakob's law | PIN entry on a phone keypad vs. a calculator keypad. | Planned |
+| Hick's law | Pick a loan tenor from 2, 4 or 8 options. Plots your times against the law. | Ready |
+| Jakob's law | Type a PIN on a phone keypad and a calculator keypad. Compares your times. | Ready |
 
 ## Run it
 

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakob's law · UX laws for all</title>
+<meta name="description" content="Type a PIN on a phone keypad and on a calculator keypad. See how much a familiar layout helps you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Jakob's law</h1>
+      <p class="law" data-i18n="law">People use many other apps every day. So they expect your app to work like those apps. When it does, they do not have to learn it.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">E-wallets in Indonesia ask for a 6-digit PIN on a phone keypad, with 1 2 3 at the top. A calculator puts 7 8 9 at the top. The digits are the same. Only the order changes.</p>
+    <p data-i18n="try2">Type 6 PINs. Some use the phone keypad, and some use the calculator keypad. Type as fast as you can.</p>
+
+    <div class="stage">
+      <div class="phone jk" id="phone">
+        <div class="jk-head">
+          <div class="k" data-i18n="scrTitle">Enter your PIN</div>
+          <div class="jk-pin num" id="pin"></div>
+          <div class="jk-dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="jk-keys" id="keys"></div>
+        <button type="button" class="go" id="go" tabindex="-1" data-i18n="goTxt">Show PIN</button>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <p class="k" data-i18n="note">Your taps stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="chart" id="chart"></div>
+      <p class="k" data-i18n="chartKey">The bar is your average time. Each dot is one PIN.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">There is no formula</h2>
+    <p data-i18n="f1">Jakob's law is not a law like Fitts's law or Hick's law. Jakob Nielsen wrote it in 2000 as advice, in a short essay. It has no formula, and no study measures it directly.</p>
+    <p data-i18n="f2">It is still useful, because it rests on research about habits and mental models. People learn a pattern once. Then they use it everywhere, without thinking. A new pattern stops that habit, and people slow down or make errors.</p>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">GoPay, OVO and DANA all ask for a 6-digit PIN before a payment. A new lending app that asks for a 4-digit PIN, or uses a different keypad, makes people slow down at the moment of payment. In fintech, that moment needs trust.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Start with the patterns that your users already know. Look at the apps that they use most.</li>
+      <li data-i18n="do2">Change a known pattern only for a clear reason. Then test the change with real users.</li>
+      <li data-i18n="do3">If you must change a big pattern, let people try the new version first, and let them go back.</li>
+      <li data-i18n="do4">Check the market. People in Indonesia and people in the US know different apps.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">It is a rule of thumb, not a measured law. Use it to start, not to end, a design discussion.</li>
+      <li data-i18n="lim2">A known pattern is not always a good pattern. If you copy a pattern, you also copy its problems, dark patterns included.</li>
+      <li data-i18n="lim3">If you follow it too strictly, nothing new can start. Pull-to-refresh was new once.</li>
+      <li data-i18n="lim4">This test is small. If you use a calculator every day, the calculator keypad can be faster for you. That also shows the law: what you know depends on what you use.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Nielsen, J. (2000). <a href="https://www.nngroup.com/articles/end-of-web-design/">End of web design</a>. Nielsen Norman Group.</li>
+      <li>Gojek. <a href="https://www.gojek.com/help/gopay/apa-itu-pin-gopay">Apa itu PIN GoPay?</a></li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 1. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.jakob.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="jakob.js"></script>
+</body>
+</html>
