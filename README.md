@@ -13,6 +13,10 @@ Every page is in English and Bahasa Indonesia. Use the EN / ID switch, or add `?
 | Fitts's law | Tap test on a loan bill screen. Plots your taps against the law. | Ready |
 | Hick's law | Pick a loan tenor from 2, 4 or 8 options. Plots your times against the law. | Ready |
 | Jakob's law | Type a PIN on a phone keypad and a calculator keypad. Compares your times. | Ready |
+| Miller's law | Remember a 12-digit virtual account number, in groups or as one block. | Ready |
+| Von Restorff effect | Find a service on an e-wallet home screen, with and without a highlight. | Ready |
+| Peak-end rule | Watch two progress bars and pick the one that felt shorter. | Ready |
+| Doherty threshold | Rate how a balance check felt at 100, 400, 1000 and 2500 ms. | Ready |
 
 ## Run it
 

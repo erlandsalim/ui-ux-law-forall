@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miller's law · UX laws for all</title>
+<meta name="description" content="Remember a virtual account number shown as one block or in groups of 4 digits. See how chunking helps your memory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Miller's law</h1>
+      <p class="law" data-i18n="law">People can keep only a few items in short-term memory at the same time. Grouping information into chunks helps people remember more.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">To pay a bill, you must often type a 12-digit virtual account number. The app shows the number for 4 seconds. Then you type it from memory.</p>
+    <p data-i18n="try2">Some numbers are one block, like 880812345678. Some are in groups, like 8808 1234 5678. Do this 6 times.</p>
+
+    <div class="stage">
+      <div class="phone ml" id="phone">
+        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Pay with virtual account</span></div>
+        <div class="app-card" style="top:60px"><div class="k" data-i18n="scrVa">Virtual account number</div><div class="amt num" id="va">•••• •••• ••••</div></div>
+        <input class="app-input" id="ans" style="top:176px" inputmode="numeric" autocomplete="off" maxlength="16" data-i18n-label="ansLabel" aria-label="Type the number" disabled>
+        <div class="app-q" id="q"></div>
+        <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show number</button>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="chart" id="chart"></div>
+      <p class="k" data-i18n="chartKey">The bar is your average number of correct digits, out of 12. Each dot is one try.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">The number 7 ± 2</h2>
+    <p data-i18n="f1">In 1956, George Miller wrote that people can hold about 7 items, plus or minus 2, in short-term memory. Later research found a smaller number, about 4 chunks (Cowan, 2001).</p>
+    <p data-i18n="f2">A chunk is a group that you remember as one item. "8808" can be one chunk instead of four digits. So the important lesson is not the number 7. It is chunking.</p>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">Indonesian banks and e-wallets show account numbers and virtual account numbers in groups of 3 or 4 digits. Many apps also add a Copy button next to the number. Then people do not need to remember it at all.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Show long numbers in groups of 3 or 4 digits: account numbers, virtual account numbers, phone numbers and card numbers.</li>
+      <li data-i18n="do2">Add a Copy button next to numbers that people must type in another app.</li>
+      <li data-i18n="do3">Show information step by step. Do not make people remember something from one screen to use on the next screen.</li>
+      <li data-i18n="do4">Do not use "7 ± 2" to limit the items in a menu. People can see a menu, so they do not need to remember it.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">The "7" is not exact. It changes with the type of item, and most research today says about 4 chunks.</li>
+      <li data-i18n="lim2">Groups help only when they are the same each time. If the groups change from screen to screen, people must check the number again.</li>
+      <li data-i18n="lim3">In this test, typing errors also count as memory errors. With only 6 tries, your result is an estimate.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. <i>Psychological Review</i>, 63(2), 81–97.</li>
+      <li>Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <i>Behavioral and Brain Sciences</i>, 24(1), 87–114.</li>
+      <li>Andriana, M. (2021). <a href="https://sis.binus.ac.id/2021/04/02/laws-of-ux-heuristic/">Laws of UX – Heuristic</a>. Information System Laboratory, BINUS University.</li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 4. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.miller.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="../../assets/bars.js"></script>
+<script src="miller.js"></script>
+</body>
+</html>
