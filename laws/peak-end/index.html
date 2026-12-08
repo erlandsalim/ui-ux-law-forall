@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak-end rule · UX laws for all</title>
+<meta name="description" content="Watch two identity checks with different progress bars. Pick the one that felt shorter, then see the real times.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Peak-end rule</h1>
+      <p class="law" data-i18n="law">People do not remember an experience as an average of every moment. They remember it by its most intense moment (the peak) and by how it ended.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">A loan app checks your ID card photo. You see two checks. Each one has a progress bar. They take different times, and they end in different ways.</p>
+    <p data-i18n="try2">Watch both checks. Do not count the seconds. Then pick the check that felt shorter.</p>
+
+    <div class="stage">
+      <div class="phone pe" id="phone">
+        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Verify your identity</span></div>
+        <div class="app-card" style="top:60px"><div class="k" id="pname"></div><div class="amt" style="font-size:18px" id="pmsg" data-i18n="scrMsg">Checking your ID card photo</div>
+          <div class="pe-bar" aria-hidden="true"><i id="pbar"></i></div><div class="k num" id="ppct">0%</div></div>
+        <div class="app-q" id="q"></div>
+        <div class="app-pair" id="rate" hidden><button type="button" class="mi-press" data-r="0" tabindex="-1" data-i18n="pick1">Check 1</button><button type="button" class="mi-press" data-r="1" tabindex="-1" data-i18n="pick2">Check 2</button></div>
+        <button type="button" class="app-cta mi-press" id="go" tabindex="-1"></button>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="chart" id="chart"></div>
+      <p class="k" data-i18n="chartKey">The bars show the real time of each check. The ✓ marks the check that you picked.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">There is no formula</h2>
+    <p data-i18n="f1">In 1993, Daniel Kahneman and his team asked people to hold a hand in cold water. One trial was 60 seconds. The other trial was the same 60 seconds, plus 30 seconds in water that was a little less cold. Most people chose to repeat the longer trial, because it ended better.</p>
+    <p data-i18n="f2">Progress bars show the same effect. A bar that speeds up at the end feels shorter than a bar that slows down at the end, even when it is longer (Harrison et al., 2007).</p>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">A loan application has a clear peak: the moment of approval or rejection. The end of the flow is often the first payment or the money in the account. People remember these moments, not the 8 form fields before them.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Find the peaks in your flow. A journey map helps. Design the worst moment with the most care, for example a rejection, and always give a next step.</li>
+      <li data-i18n="do2">End well. Make the last step fast, and give a clear confirmation of what happened.</li>
+      <li data-i18n="do3">For a long wait, show progress that does not stall at the end.</li>
+      <li data-i18n="do4">Do not use a good ending to hide bad terms. People will remember the bad surprise later.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">The rule is about memory, not about the experience in the moment. Duration still matters when the difference is large.</li>
+      <li data-i18n="lim2">Bad moments are remembered more strongly than good moments of the same size.</li>
+      <li data-i18n="lim3">This test has only one pair of checks. Your answer is one example, not a measurement.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Kahneman, D., Fredrickson, B. L., Schreiber, C. A., &amp; Redelmeier, D. A. (1993). When more pain is preferred to less: Adding a better end. <i>Psychological Science</i>, 4(6), 401–405.</li>
+      <li>Harrison, C., Amento, B., Kuznetsov, S., &amp; Bell, R. (2007). Rethinking the progress bar. <i>UIST 2007</i>, 115–118.</li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 6. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.peak-end.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="../../assets/bars.js"></script>
+<script src="peak-end.js"></script>
+</body>
+</html>

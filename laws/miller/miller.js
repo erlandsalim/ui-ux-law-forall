@@ -1,0 +1,68 @@
+// Miller's law. A 12-digit number shows for 4 s, either as one block or in groups of 4.
+// The user types it from memory. Score = digits in the right position.
+(() => {
+  const $ = s => document.querySelector(s);
+  const t = (k, v) => window.i18n.t(k, v);
+  const SHOW = 4000, EACH = 3;
+  const COLOR = { chunk: 'var(--s1)', block: 'var(--s2)' };
+  const phone = $('#phone'), go = $('#go'), va = $('#va'), ans = $('#ans'), q = $('#q'), status = $('#status'), prog = $('#prog');
+  let trials = [], idx = -1, phase = 'idle', num = '', results = [];
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MASK = '•••• •••• ••••';
+
+  function setStatus() {
+    status.textContent = t({ idle: 'idle', ready: 'ready', show: 'show', type: 'type', done: 'done', gap: 'type' }[phase], { n: idx + 1, total: trials.length, kind: t('k_' + (trials[idx] || 'chunk')) });
+    go.textContent = t(phase === 'type' ? 'check' : 'goTxt');
+    go.classList.toggle('off', !(phase === 'ready' || phase === 'type'));
+  }
+  function start() {
+    const first = Math.random() < .5 ? 'chunk' : 'block', other = first === 'chunk' ? 'block' : 'chunk';
+    trials = Array.from({ length: EACH * 2 }, (_, i) => i % 2 ? other : first); idx = -1; results = [];
+    $('#startBtn').hidden = true;
+    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    next();
+  }
+  function next() {
+    idx++; prog.style.width = (idx / trials.length * 100) + '%';
+    va.textContent = MASK; ans.value = ''; ans.disabled = true; q.textContent = '';
+    if (idx >= trials.length) return finish();
+    phase = 'ready'; setStatus();
+  }
+  function show() {
+    num = Array.from({ length: 12 }, () => Math.floor(Math.random() * 10)).join('');
+    va.textContent = trials[idx] === 'chunk' ? num.replace(/(\d{4})(?=\d)/g, '$1 ') : num;
+    phase = 'show'; setStatus();
+    setTimeout(() => { va.textContent = MASK; ans.disabled = false; ans.focus(); phase = 'type'; setStatus(); }, SHOW);
+  }
+  function check() {
+    const typed = ans.value.replace(/\D/g, '');
+    let ok = 0; for (let i = 0; i < 12; i++) if (typed[i] === num[i]) ok++;
+    results.push({ k: trials[idx], ok });
+    q.textContent = t('score', { n: ok });
+    phase = 'gap'; setStatus(); ans.disabled = true;
+    setTimeout(next, 1200);
+  }
+  go.addEventListener('click', () => { if (phase === 'ready') show(); else if (phase === 'type') check(); });
+  ans.addEventListener('keydown', e => { if (e.key === 'Enter' && phase === 'type') check(); });
+  $('#startBtn').addEventListener('click', start);
+  $('#again').addEventListener('click', start);
+
+  function finish() {
+    phase = 'done'; $('#startBtn').hidden = false; setStatus();
+    $('#results').hidden = false; render();
+    $('#resH').focus({ preventScroll: true });
+    $('#resH').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  const avg = k => { const rs = results.filter(r => r.k === k); return rs.reduce((s, r) => s + r.ok, 0) / rs.length; };
+  const f1 = v => (Math.round(v * 10) / 10).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
+  function render() {
+    if (results.length < 2) return;
+    const c = avg('chunk'), b = avg('block');
+    $('#summary').textContent = t('sum', { c: f1(c), b: f1(b) }) + ' ' + t(c > b ? 'sumYes' : 'sumNo');
+    renderBars($('#chart'), ['chunk', 'block'].map(k => ({ label: t('k_' + k), value: avg(k), color: COLOR[k], text: f1(avg(k)), dots: results.filter(r => r.k === k).map(r => r.ok) })),
+      { max: 12, step: 3, axis: t('axX') });
+  }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => phase === 'done' && render(), 150); });
+  document.addEventListener('langchange', () => { setStatus(); if (phase === 'done') render(); });
+  setStatus();
+})();

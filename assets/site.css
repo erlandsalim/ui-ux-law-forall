@@ -173,3 +173,31 @@ td.r,th.r{text-align:right}
 .jk-key:hover{background:var(--stage)}
 .jk-key.bad{background:var(--err-bg)}
 .phone.jk .app-cta[hidden],.phone.hk .app-cta[hidden]{display:none}
+
+/* Shared bits for Doherty, Miller, von Restorff, Peak-end */
+.mi-spin{display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}
+.app-card{position:absolute;left:16px;right:16px;padding:16px;border-radius:12px;background:var(--stage)}
+.app-card .amt{font-size:26px;font-weight:500;letter-spacing:-.02em;min-height:36px;display:flex;align-items:center;gap:10px}
+.app-pair{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app-pair[hidden]{display:none}
+.app-pair button,.app-btn2{height:52px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.app-q{position:absolute;left:16px;right:16px;bottom:80px;text-align:center;font-size:15px}
+.app-q:empty{display:none}
+.app-input{position:absolute;left:16px;right:16px;height:56px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:22px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.app-input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.bars .lbl{fill:var(--ink)}
+.chart .ref{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.chart .reft{fill:var(--accent)}
+/* von Restorff: service grid */
+.vr-grid{position:absolute;left:16px;right:16px;top:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vr-grid.idle{opacity:.45;pointer-events:none}
+.vr-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.vr-tile i{width:28px;height:28px;border-radius:50%;background:var(--well);font-style:normal;font-size:13px;font-weight:500;display:grid;place-items:center}
+.vr-tile.hl{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.vr-tile.hl i{background:var(--accent);color:#fff}
+.vr-tile b{position:absolute;top:-8px;right:-4px;padding:1px 6px;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:500}
+.vr-tile.bad{background:var(--err-bg)}
+/* Peak-end: progress */
+.pe-bar{height:10px;border-radius:5px;background:var(--well);overflow:hidden;margin:14px 0 6px}
+.pe-bar i{display:block;height:100%;width:0;background:var(--ink)}

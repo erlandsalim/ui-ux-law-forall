@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doherty threshold · UX laws for all</title>
+<meta name="description" content="Feel the difference between a response under 400 ms and a slower one, on a balance check screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../" data-keep-lang data-i18n="site">UX laws for all</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="h1">Doherty threshold</h1>
+      <p class="law" data-i18n="law">When an app responds in less than about 400 ms, people stay in the flow of their task. When it is slower, people start to wait, and they notice the wait.</p>
+    </section>
+
+    <h2 data-i18n="tryH">Try it</h2>
+    <p data-i18n="try1">An e-wallet hides your balance. You tap "Show balance", and the app answers after a delay. The delay changes each time.</p>
+    <p data-i18n="try2">Tap "Show balance". Then say how the answer felt: instant or slow. Do this 8 times.</p>
+
+    <div class="stage">
+      <div class="phone dk" id="phone">
+        <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">My wallet</span></div>
+        <div class="app-card" style="top:60px"><div class="k" data-i18n="scrBal">Balance</div><div class="amt num" id="bal">Rp ••••••</div></div>
+        <div class="app-q" id="q"></div>
+        <div class="app-pair" id="rate" hidden><button type="button" class="mi-press" data-r="1" tabindex="-1" data-i18n="rFast">Instant</button><button type="button" class="mi-press" data-r="0" tabindex="-1" data-i18n="rSlow">Slow</button></div>
+        <button type="button" class="app-cta mi-press" id="go" tabindex="-1" data-i18n="goTxt">Show balance</button>
+      </div>
+
+      <div class="side">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
+        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+      </div>
+    </div>
+
+    <section id="results" hidden>
+      <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
+      <p class="summary" id="summary"></p>
+      <div class="chart" id="chart"></div>
+      <p class="k" data-i18n="chartKey">Each bar shows how often a delay felt instant. Blue bars are 400 ms or less. Orange bars are over 400 ms.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+    </section>
+
+    <h2 data-i18n="fH">Where 400 ms comes from</h2>
+    <p data-i18n="f1">In 1982, two IBM researchers, Doherty and Thadani, studied people who worked on computers. When the computer answered in less than 400 ms, people worked much faster. They did not lose their train of thought between steps.</p>
+    <p data-i18n="f2">Other research gives similar limits. About 0.1 s feels instant. About 1 s keeps your thoughts on the task, but you notice the delay. After about 10 s, people start to do something else.</p>
+
+    <h2 data-i18n="realH">In real products</h2>
+    <p data-i18n="real1">A balance check, a QR payment and a transfer confirmation are moments when people wait for the app. Many banking and e-wallet apps show a skeleton screen or a short animation at once, and load the real data after that. The first response is fast, even if the data is not.</p>
+
+    <h2 data-i18n="doH">What to do in your design</h2>
+    <ol class="rules">
+      <li data-i18n="do1">Answer every tap in less than 400 ms. If the real result takes longer, show feedback at once: a pressed state, a spinner or a skeleton.</li>
+      <li data-i18n="do2">For waits of 1 to 10 seconds, show progress. For longer waits, say what is happening and let people do something else.</li>
+      <li data-i18n="do3">Do not show success before the server confirms it, especially with money. A fast wrong answer is worse than a slow correct one.</li>
+      <li data-i18n="do4">A short, honest delay can make a check feel careful, for example "Checking your account". Do not add fake delays only to look busy.</li>
+    </ol>
+
+    <h2 data-i18n="limH">Limits of this law</h2>
+    <ul class="rules">
+      <li data-i18n="lim1">The 400 ms number comes from a 1982 study of office work on mainframe computers. It is a useful guide, not an exact limit for every app.</li>
+      <li data-i18n="lim2">How fast an app feels depends on what people expect. A payment can take a few seconds and feel fine. A keyboard that takes 400 ms feels broken.</li>
+      <li data-i18n="lim3">In this test, you know that the delays are artificial, and you only do 8 taps. Your result is an example, not a measurement.</li>
+    </ul>
+
+    <h2 data-i18n="srcH">Sources</h2>
+    <ul class="src">
+      <li>Doherty, W. J., &amp; Thadani, A. J. (1982). <i>The economic value of rapid response time</i>. IBM Report GE20-0752-0.</li>
+      <li>Nielsen, J. (1993). <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Response times: The 3 important limits</a>. Nielsen Norman Group.</li>
+      <li>Buell, R. W., &amp; Norton, M. I. (2011). The labor illusion: How operational transparency increases perceived value. <i>Management Science</i>, 57(9), 1564–1579.</li>
+      <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 10. O'Reilly Media.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+  </footer>
+</div>
+<script src="i18n.doherty.js"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="../../assets/bars.js"></script>
+<script src="doherty.js"></script>
+</body>
+</html>
