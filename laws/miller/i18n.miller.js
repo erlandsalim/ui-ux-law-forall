@@ -17,7 +17,7 @@ window.I18N = {
     title: 'Hukum Miller · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Miller',
-    law: 'Rata-rata orang hanya bisa menyimpan sekitar 7 (plus atau minus 2) hal di memori kerjanya. Jadi sajikan informasi secara bertahap dan jelas, dan kelompokkan informasi agar lebih mudah diingat.',
+    law: 'Rata-rata orang hanya bisa menyimpan sedikit hal di memori kerjanya. Angka yang terkenal adalah 7 (plus atau minus 2), tetapi riset baru menyebut sekitar 4 kelompok. Jadi sajikan informasi secara bertahap, dan kelompokkan (chunking) informasi agar lebih mudah diingat.',
     tryH: 'Coba sendiri',
     try1: 'Untuk membayar tagihan, Anda sering harus mengetik nomor virtual account 12 digit. Aplikasi menampilkan nomornya selama 4 detik. Lalu Anda mengetiknya dari ingatan.',
     try2: 'Sebagian nomor ditampilkan sebagai satu blok, seperti 880812345678. Sebagian lagi dalam kelompok, seperti 8808 1234 5678. Ulangi 6 kali.',
