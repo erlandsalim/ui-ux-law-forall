@@ -17,7 +17,7 @@ window.I18N = {
     title: 'Aturan peak-end · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Aturan peak-end',
-    law: 'Orang tidak mengingat sebuah pengalaman sebagai rata-rata dari setiap momen. Mereka mengingatnya dari momen yang paling kuat (puncak) dan dari cara pengalaman itu berakhir.',
+    law: 'Orang menilai sebuah pengalaman dari perasaan mereka pada momen puncak (peak moment) dan momen akhir (end moment), bukan dari rata-rata setiap momen. Contohnya, setelah seharian di taman hiburan, Anda mengingat roller coaster yang paling seru dan es krim dalam perjalanan pulang.',
     tryH: 'Coba sendiri',
     try1: 'Sebuah aplikasi pinjaman memeriksa foto KTP Anda. Anda melihat dua pemeriksaan. Masing-masing punya progress bar. Waktunya berbeda, dan cara berakhirnya juga berbeda.',
     try2: 'Tonton kedua pemeriksaan. Jangan menghitung detik. Lalu pilih pemeriksaan yang terasa lebih singkat.',

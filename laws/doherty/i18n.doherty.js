@@ -16,7 +16,7 @@ window.I18N = {
     title: 'Ambang Doherty · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Ambang Doherty',
-    law: 'Jika aplikasi merespons dalam waktu kurang dari sekitar 400 ms, orang tetap fokus pada tugasnya. Jika lebih lambat, orang mulai menunggu, dan mereka menyadari waktu tunggu itu.',
+    law: 'Produktivitas naik saat komputer dan penggunanya berinteraksi dalam waktu kurang dari sekitar 400 ms, karena tidak ada yang saling menunggu. Jadi berikan umpan balik sistem dalam 400 ms agar perhatian pengguna tetap terjaga.',
     tryH: 'Coba sendiri',
     try1: 'Sebuah e-wallet menyembunyikan saldo Anda. Anda mengetuk "Lihat saldo", dan aplikasi menjawab setelah jeda. Jedanya berbeda setiap kali.',
     try2: 'Ketuk "Lihat saldo". Lalu pilih bagaimana jawabannya terasa: instan atau lambat. Ulangi 8 kali.',

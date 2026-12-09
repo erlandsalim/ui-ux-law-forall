@@ -19,7 +19,7 @@ window.I18N = {
     title: 'Hukum Jakob · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Jakob',
-    law: 'Pengguna menghabiskan sebagian besar waktunya di situs dan aplikasi lain. Jadi mereka berharap produk Anda bekerja seperti produk yang sudah mereka kenal. Pola yang sudah dikenal, misalnya tata letak toko online pada umumnya, mengurangi usaha untuk mempelajari tampilan baru.',
+    law: 'Pengguna menghabiskan sebagian besar waktunya di aplikasi lain. Jadi mereka berharap aplikasi Anda bekerja dengan cara yang sama seperti aplikasi yang sudah mereka kenal. Jika Anda memakai model mental yang sudah ada, pengguna bisa fokus pada tugasnya, bukan belajar cara kerja yang baru.',
     tryH: 'Coba sendiri',
     try1: 'E-wallet di Indonesia meminta PIN 6 digit pada keypad ponsel, dengan 1 2 3 di atas. Kalkulator menaruh 7 8 9 di atas. Angkanya sama. Hanya urutannya yang berubah.',
     try2: 'Ketik 6 PIN. Sebagian memakai keypad ponsel, dan sebagian memakai keypad kalkulator. Ketik secepat mungkin.',

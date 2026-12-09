@@ -19,7 +19,7 @@ window.I18N = {
     title: 'Efek von Restorff · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Efek von Restorff',
-    law: 'Jika satu item berbeda dari item di sekitarnya, orang melihatnya terlebih dulu dan paling mudah mengingatnya.',
+    law: 'Efek ini juga disebut efek isolasi. Jika ada beberapa item yang mirip, item yang berbeda dari yang lain paling mungkin dilihat terlebih dulu dan diingat.',
     tryH: 'Coba sendiri',
     try1: 'Beranda sebuah e-wallet punya 12 layanan. Kadang satu ubin menonjol dengan warna dan label. Kadang itu ubin yang Anda butuhkan. Kadang bukan.',
     try2: 'Ketuk "Tampilkan menu". Lalu ketuk layanan yang diminta layar, secepat mungkin. Ulangi 9 kali.',

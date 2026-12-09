@@ -22,7 +22,7 @@ window.I18N = {
     title: 'Hukum Hick · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Hick',
-    law: 'Waktu untuk membuat keputusan bertambah seiring jumlah dan kerumitan pilihan. Jadi batasi pilihan sesuai kemampuan pengguna, dan buat navigasi yang bersih dan sederhana. Tetapi waktunya tidak bertambah secepat jumlah pilihan. Jika pilihan dua kali lebih banyak, waktunya hanya bertambah sedikit.',
+    law: 'Waktu untuk membuat keputusan bertambah seiring jumlah dan kerumitan pilihan. Jadi sederhanakan pilihan, dan pecah tugas yang rumit menjadi langkah-langkah kecil. Tetapi waktunya tidak bertambah secepat jumlah pilihan. Jika pilihan dua kali lebih banyak, waktunya hanya bertambah sedikit.',
     tryH: 'Coba sendiri',
     try1: 'Aplikasi paylater meminta Anda memilih tenor (jumlah bulan cicilan). Ponsel menampilkan 2, 4 atau 8 pilihan tenor.',
     try2: 'Ketuk "Tampilkan pilihan". Lalu ketuk tenor yang diminta layar, secepat mungkin. Ulangi 12 kali.',
