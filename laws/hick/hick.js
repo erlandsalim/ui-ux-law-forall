@@ -13,6 +13,7 @@
 
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sec = v => (v / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
   const tenor = m => t(m === 1 ? 'month1' : 'months', { n: m });
   const rp = v => 'Rp' + Math.round(v).toLocaleString('id-ID');
@@ -100,13 +101,13 @@
   function renderResults() {
     if (!results.length) return;
     const m2 = medOf(2), m8 = medOf(8), errs = results.filter(r => !r.ok).length;
-    let s = m8 > m2 ? t('sum', { a: fmt(m2), b: fmt(m8), pct: Math.round((m8 / m2 - 1) * 100) }) : t('sumNot');
+    let s = m8 > m2 ? t('sum', { a: sec(m2), b: sec(m8), pct: Math.round((m8 / m2 - 1) * 100) }) : t('sumNot');
     if (errs) s += ' ' + t('errs', { n: errs });
     $('#summary').textContent = s;
     $('#legend').innerHTML = `<span><i style="background:var(--s1);opacity:.4"></i>${t('lgTap')}</span><span><i style="background:var(--s1)"></i>${t('lgMed')}</span>`
       + (fit ? `<span><i class="ln"></i>${t('lgFit')}</span>` : '');
     renderChart();
-    $('#fitNote').textContent = fit && NS.every(n => !isNaN(medOf(n))) ? t('fitOk', { a: fmt(fit.a), b: fmt(fit.b), s1: fmt(medOf(4) - m2), s2: fmt(m8 - medOf(4)) }) : t('fitBad');
+    $('#fitNote').textContent = fit && NS.every(n => !isNaN(medOf(n))) ? t('fitOk', { s1: sec(medOf(4) - m2), s2: sec(m8 - medOf(4)) }) : t('fitBad');
   }
 
   function nice(v) { const p = 10 ** Math.floor(Math.log10(v)); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
@@ -117,7 +118,7 @@
     const yStep = nice(top / 4), yMax = yStep * Math.ceil(top / yStep), xMax = 9;
     const x = v => L + v / xMax * (W - L - R), y = v => H - B - v / yMax * (H - T - B);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('axX')} / ${t('axY')}">`;
-    for (let v = 0; v <= yMax + 1e-9; v += yStep) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    for (let v = 0; v <= yMax + 1e-9; v += yStep) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${sec(v)}</text>`;
     NS.forEach(n => { s += `<text x="${x(n)}" y="${H - B + 18}" text-anchor="middle">${n}</text>`; });
     s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${t('axX')}</text>`;
     s += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${t('axY')}</text>`;
@@ -129,7 +130,7 @@
     ok.forEach(r => { s += `<circle r="4" cx="${x(r.n)}" cy="${y(r.rt)}" fill="var(--s1)" opacity=".4"/>`; });
     NS.forEach(n => {
       const m = medOf(n); if (isNaN(m)) return;
-      const tip = t('tip', { n, ms: fmt(m) });
+      const tip = t('tip', { n, ms: sec(m) });
       s += `<circle class="dot" tabindex="0" r="7" cx="${x(n)}" cy="${y(m)}" fill="var(--s1)" aria-label="${tip}"><title>${tip}</title></circle>`;
     });
     box.innerHTML = s + '</svg>';

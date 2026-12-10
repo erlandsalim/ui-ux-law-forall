@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Hick's law</h1>
-      <p class="law" data-i18n="law">When there are more options, people need more time to pick one. But the time does not grow as fast as the number of options. Double the options, and you add only a small, fixed amount of time.</p>
+      <p class="law" data-i18n="law">The more options you see, the longer it takes to pick one. Still, the extra time shrinks as the list grows, so going from 4 to 8 options adds about as much time as going from 2 to 4.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">A paylater app asks you to pick a tenor (the number of months to pay). The phone shows 2, 4 or 8 tenor options.</p>
-    <p data-i18n="try2">Tap "Show options". Then tap the tenor that the screen asks for, as fast as you can. Do this 12 times.</p>
+    <p data-i18n="try1">A paylater app asks you to pick a tenor, which is how many months you'll pay in installments. Each round, the phone shows 2, 4 or 8 options.</p>
+    <p data-i18n="try2">Tap "Show options", then tap the tenor the screen asks for as fast as you can. You'll do this 12 times.</p>
 
     <div class="stage">
       <div class="phone hk" id="phone">
@@ -42,50 +42,55 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <p class="k" data-i18n="note">Your taps stay on this device.</p>
+        <p class="k" data-i18n="note">Don't worry, your taps stay on your device.</p>
       </div>
     </div>
 
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
+      <p class="k" data-i18n="cmp">For comparison, one blink of an eye takes about 0.1 to 0.4 seconds.</p>
       <div class="legend" id="legend"></div>
       <div class="chart" id="chart"></div>
       <p class="k" id="fitNote"></p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">The formula</h2>
-    <div class="formula">
-      <div class="mono">T = a + b × log₂(n + 1)</div>
-      <dl>
-        <dt>T</dt><dd data-i18n="fT">the time to pick one option</dd>
-        <dt>n</dt><dd data-i18n="fN">the number of options. Each option must be equally likely.</dd>
-        <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from measured times. They change for each person and task.</dd>
-      </dl>
-    </div>
-    <p class="k" data-i18n="fNote">The log part is why the curve gets flatter. From 2 to 4 options adds about the same time as from 4 to 8 options.</p>
+    <h2 data-i18n="fH">How it works</h2>
+    <p data-i18n="fAna">Think of ordering at a food stall. With 2 dishes on the menu, you decide almost right away. With 8, you take a bit longer, but not 4 times longer, because your brain rules out whole groups at once ("not noodles, not soup") instead of checking every dish one by one.</p>
+    <details>
+      <summary data-i18n="fShow">Show the formula</summary>
+      <div class="formula">
+        <div class="mono">T = a + b × log₂(n + 1)</div>
+        <dl>
+          <dt>T</dt><dd data-i18n="fT">the time it takes to pick</dd>
+          <dt>n</dt><dd data-i18n="fN">the number of options (each one equally likely to be the answer)</dd>
+          <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from your own times, so they're different for every person and task.</dd>
+        </dl>
+      </div>
+    </details>
+    <p class="k" data-i18n="fNote">That's why the curve gets flatter: every time you double the options, you add about the same small amount of time.</p>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">Kredivo, a paylater app in Indonesia, gives a short list of tenors, for example 30 days, 3, 6 or 12 months. Four clear options with simple labels are fast to pick.</p>
-    <p data-i18n="real2">But a fast pick is not always a good pick. Indonesian news sites publish guides about how to cancel a wrong tenor. A short list helps people act fast. It does not help them understand the cost.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">Kredivo, a paylater app in Indonesia, shows a short list of tenors, such as 30 days, 3, 6 or 12 months. Because there are only four clear options with simple labels, people can pick one quickly.</p>
+    <p data-i18n="real2">However, a fast pick isn't always a good pick. Indonesian news sites even publish guides on how to cancel the wrong tenor, because a short list helps people act fast but doesn't help them understand the cost.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Show the options that most people need. Put the rest behind "More options".</li>
-      <li data-i18n="do2">Put options in an order that people know, for example from short to long tenor.</li>
-      <li data-i18n="do3">Use labels that people can read fast. "6 months" is better than "Plan B".</li>
-      <li data-i18n="do4">For a money decision, show the total cost next to each option. Speed is not the goal here. Understanding is.</li>
-      <li data-i18n="do5">Do not pre-select the most expensive option to make the choice faster. That is a dark pattern.</li>
+      <li data-i18n="do1">Show the options most people need, and put the rest behind "More options".</li>
+      <li data-i18n="do2">Put options in an order people already know, for example from the shortest tenor to the longest.</li>
+      <li data-i18n="do3">Use labels people can read at a glance. "6 months" is much clearer than "Plan B".</li>
+      <li data-i18n="do4">When money is involved, show the total cost next to each option. Here, the goal is for people to understand their choice, even if they take a little longer.</li>
+      <li data-i18n="do5">Don't pre-select the most expensive option just to speed things up. That's a dark pattern, a design trick that works against the user.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">The law is about fast reactions to options that you already know. It is not about slow thinking, like comparing loan offers. That takes much longer, and the time grows faster.</li>
-      <li data-i18n="lim2">When people do not know the options, they read them one by one. Then the time grows in a straight line, not in a log curve (Landauer &amp; Nachbar, 1985).</li>
-      <li data-i18n="lim3">"Too many options make people buy less" is a different idea (choice overload). A review of 50 experiments found that the average effect was close to zero (Scheibehenne et al., 2010).</li>
-      <li data-i18n="lim4">Your time includes the move of your finger to the option. With 8 options, some options are farther away. That is Fitts's law, and it adds a little time.</li>
-      <li data-i18n="lim5">This test has only 12 taps. Your curve is an estimate.</li>
+      <li data-i18n="lim1">The law is about quick reactions to options you already know. Careful thinking, like comparing loan offers, is a different story: it takes much longer, and the time grows much faster with each option.</li>
+      <li data-i18n="lim2">When people don't know the options yet, they read them one by one. As a result, the time grows in a straight line instead of flattening out (Landauer &amp; Nachbar, 1985).</li>
+      <li data-i18n="lim3">You may have heard that too many options make people buy less ("choice overload"). That's a different idea, and a review of 50 experiments found its average effect was close to zero (Scheibehenne et al., 2010).</li>
+      <li data-i18n="lim4">Your time also includes moving your finger to the option. With 8 options, some sit farther away, so Fitts's law adds a little time too.</li>
+      <li data-i18n="lim5">12 taps isn't much, so treat your curve as a rough guess.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
@@ -103,7 +108,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.hick.js"></script>

@@ -56,7 +56,7 @@
     if (!results.length) return;
     const under = pct(r => r.d <= 400), over = pct(r => r.d > 400);
     $('#summary').textContent = t('sum', { a: under, b: over }) + ' ' + t(under > over ? 'sumYes' : 'sumNo');
-    renderBars($('#chart'), DELAYS.map(d => ({ label: t('ms', { v: d }), value: pct(r => r.d === d), color: d <= 400 ? 'var(--s1)' : 'var(--s2)', text: pct(r => r.d === d) + '%' })),
+    renderBars($('#chart'), DELAYS.map(d => ({ label: t('ms', { v: (d / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US') }), value: pct(r => r.d === d), color: d <= 400 ? 'var(--s1)' : 'var(--s2)', text: pct(r => r.d === d) + '%' })),
       { max: 100, step: 25, fmt: v => v + '%', axis: t('axX') });
   }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => phase === 'done' && render(), 150); });

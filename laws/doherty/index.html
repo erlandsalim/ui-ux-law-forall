@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Doherty threshold</h1>
-      <p class="law" data-i18n="law">When an app responds in less than about 400 ms, people stay in the flow of their task. When it is slower, people start to wait, and they notice the wait.</p>
+      <p class="law" data-i18n="law">When an app responds in under 0.4 seconds (about as long as a blink), you stay focused on what you're doing. Once it takes longer, you start to notice that you're waiting.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">An e-wallet hides your balance. You tap "Show balance", and the app answers after a delay. The delay changes each time.</p>
-    <p data-i18n="try2">Tap "Show balance". Then say how the answer felt: instant or slow. Do this 8 times.</p>
+    <p data-i18n="try1">An e-wallet hides your balance. When you tap "Show balance", the app answers after a short delay, and the delay changes each time.</p>
+    <p data-i18n="try2">Tap "Show balance", then tell us how the answer felt: instant or slow. You'll do this 8 times.</p>
 
     <div class="stage">
       <div class="phone dk" id="phone">
@@ -42,7 +42,7 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
       </div>
     </div>
 
@@ -50,30 +50,30 @@
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
       <div class="chart" id="chart"></div>
-      <p class="k" data-i18n="chartKey">Each bar shows how often a delay felt instant. Blue bars are 400 ms or less. Orange bars are over 400 ms.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <p class="k" data-i18n="chartKey">Each bar shows how often a delay felt instant. Blue bars are 0.4 seconds or less, and orange bars are longer.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">Where 400 ms comes from</h2>
-    <p data-i18n="f1">In 1982, two IBM researchers, Doherty and Thadani, studied people who worked on computers. When the computer answered in less than 400 ms, people worked much faster. They did not lose their train of thought between steps.</p>
-    <p data-i18n="f2">Other research gives similar limits. About 0.1 s feels instant. About 1 s keeps your thoughts on the task, but you notice the delay. After about 10 s, people start to do something else.</p>
+    <h2 data-i18n="fH">Where 0.4 seconds comes from</h2>
+    <p data-i18n="f1">In 1982, two IBM researchers, Doherty and Thadani, studied people working on computers. They found that when the computer answered in under 0.4 seconds, people worked much faster, because they didn't lose their train of thought between steps.</p>
+    <p data-i18n="f2">Think of a conversation. If a friend answers right away, the chat flows. If they pause for a second, you notice, and after about 10 seconds of silence, you check your phone. Other research found similar limits: about 0.1 seconds feels instant, about 1 second keeps you on track but feels like a pause, and after about 10 seconds people move on to something else.</p>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">A balance check, a QR payment and a transfer confirmation are moments when people wait for the app. Many banking and e-wallet apps show a skeleton screen or a short animation at once, and load the real data after that. The first response is fast, even if the data is not.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">Checking your balance, paying by QR and confirming a transfer are all moments when you wait for the app. That's why many banking and e-wallet apps show a placeholder screen or a short animation right away and load the real data after. The first response is fast, even if the data isn't.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Answer every tap in less than 400 ms. If the real result takes longer, show feedback at once: a pressed state, a spinner or a skeleton.</li>
-      <li data-i18n="do2">For waits of 1 to 10 seconds, show progress. For longer waits, say what is happening and let people do something else.</li>
-      <li data-i18n="do3">Do not show success before the server confirms it, especially with money. A fast wrong answer is worse than a slow correct one.</li>
-      <li data-i18n="do4">A short, honest delay can make a check feel careful, for example "Checking your account". Do not add fake delays only to look busy.</li>
+      <li data-i18n="do1">Respond to every tap in under 0.4 seconds. If the real result takes longer, show something right away, such as a pressed button, a spinner or a placeholder screen.</li>
+      <li data-i18n="do2">For waits of 1 to 10 seconds, show progress. For anything longer, explain what's happening and let people do something else in the meantime.</li>
+      <li data-i18n="do3">Don't show "Success" before the server confirms it, especially with money, because a fast wrong answer is worse than a slow correct one.</li>
+      <li data-i18n="do4">A short, honest delay can make a check feel careful, for example "Checking your account". Even so, don't add fake delays just to look busy.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">The 400 ms number comes from a 1982 study of office work on mainframe computers. It is a useful guide, not an exact limit for every app.</li>
-      <li data-i18n="lim2">How fast an app feels depends on what people expect. A payment can take a few seconds and feel fine. A keyboard that takes 400 ms feels broken.</li>
-      <li data-i18n="lim3">In this test, you know that the delays are artificial, and you only do 8 taps. Your result is an example, not a measurement.</li>
+      <li data-i18n="lim1">The 0.4-second number comes from a 1982 study of office work on big old computers. It's a useful guide, but not an exact limit for every app.</li>
+      <li data-i18n="lim2">How fast an app feels also depends on what people expect. A payment can take a few seconds and still feel fine, whereas a keyboard that lags 0.4 seconds feels broken.</li>
+      <li data-i18n="lim3">In this test, you know the delays are fake and you only answer 8 times, so your result is an example rather than a measurement.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
@@ -87,7 +87,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.doherty.js"></script>

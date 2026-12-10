@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Von Restorff effect</h1>
-      <p class="law" data-i18n="law">When one item is different from the items around it, people notice it first and remember it best.</p>
+      <p class="law" data-i18n="law">When one item looks different from everything around it, people notice it first and remember it best.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">An e-wallet home screen has 12 services. Sometimes one tile stands out with a color and a label. Sometimes it is the tile that you need. Sometimes it is not.</p>
-    <p data-i18n="try2">Tap "Show menu". Then tap the service that the screen asks for, as fast as you can. Do this 9 times.</p>
+    <p data-i18n="try1">An e-wallet home screen has 12 services. Sometimes one tile stands out with a color and a label, and sometimes that's the tile you need, but sometimes it isn't.</p>
+    <p data-i18n="try2">Tap "Show menu", then tap the service the screen asks for as fast as you can. You'll do this 9 times.</p>
 
     <div class="stage">
       <div class="phone vr" id="phone">
@@ -41,39 +41,40 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
       </div>
     </div>
 
     <section id="results" hidden>
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
+      <p class="k" data-i18n="cmp">For comparison, one blink of an eye takes about 0.1 to 0.4 seconds.</p>
       <div class="chart" id="chart"></div>
-      <p class="k" data-i18n="chartKey">The bar is your middle time (median) in each case. Each dot is one tap.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <p class="k" data-i18n="chartKey">Each bar is your typical time (median) for that case, and each dot is one tap.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">There is no formula</h2>
-    <p data-i18n="f1">In 1933, Hedwig von Restorff gave people lists to learn. When one item in a list was different, people remembered that item better. This is the isolation effect.</p>
-    <p data-i18n="f2">This test measures a close relative: how fast you find an item. A highlight pulls your eyes. That helps when it is on the right item. It costs time when it is on the wrong item.</p>
+    <h2 data-i18n="fH">Where this comes from</h2>
+    <p data-i18n="f1">In 1933, Hedwig von Restorff gave people lists to memorize. Whenever one item in a list was different from the rest, people remembered it better, which is why this is also called the isolation effect.</p>
+    <p data-i18n="f2">This test measures something close to it: how fast you find an item. Think of a friend in a red shirt in a crowd wearing black. If you're looking for that friend, it's easy. But if you're looking for someone else, the red shirt keeps pulling your eyes away.</p>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">E-wallet home screens often show a grid of services. Apps often add a "Promo" or "New" label to one tile. That tile gets attention, even when the user came for something else.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">E-wallet home screens often show a grid of services, and apps like to add a "Promo" or "New" label to one tile. That tile grabs attention, even when the user came for something else.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Make only one thing stand out on a screen. Usually it is the main action.</li>
-      <li data-i18n="do2">Use more than color. Add a label, an icon or a different shape. Some people cannot see the color difference (WCAG 1.4.1).</li>
-      <li data-i18n="do3">Use highlights with restraint. If many items stand out, nothing stands out.</li>
-      <li data-i18n="do4">Do not make a highlight look like an ad. People learn to ignore things that look like ads.</li>
-      <li data-i18n="do5">Keep motion small. Some people get sick from animation, so respect the reduced-motion setting.</li>
+      <li data-i18n="do1">Make only one thing stand out on each screen, which is usually the main action.</li>
+      <li data-i18n="do2">Don't rely on color alone. Add a label, an icon or a different shape too, because some people can't see the color difference (WCAG 1.4.1).</li>
+      <li data-i18n="do3">Use highlights sparingly. If everything stands out, nothing does.</li>
+      <li data-i18n="do4">Don't make a highlight look like an ad, since people have learned to ignore anything that looks like one.</li>
+      <li data-i18n="do5">Keep animation small. Some people feel sick from motion, so respect the "reduce motion" setting on their device.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">The original effect is about memory. This test measures attention, which is a related effect but not the same.</li>
-      <li data-i18n="lim2">The effect depends on contrast. A highlight that is too weak does nothing. A highlight that is too strong can look like an ad.</li>
-      <li data-i18n="lim3">This test has only 9 taps, 3 for each case. Your result is an estimate.</li>
+      <li data-i18n="lim1">The original effect is about memory, while this test measures attention. The two are related, but they aren't the same thing.</li>
+      <li data-i18n="lim2">It all depends on contrast. A highlight that's too weak does nothing, yet one that's too strong starts to look like an ad.</li>
+      <li data-i18n="lim3">This test has only 9 taps, 3 for each case, so treat your result as a rough guess.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
@@ -87,7 +88,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.restorff.js"></script>

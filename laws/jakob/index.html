@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Jakob's law</h1>
-      <p class="law" data-i18n="law">People use many other apps every day. So they expect your app to work like those apps. When it does, they do not have to learn it.</p>
+      <p class="law" data-i18n="law">People spend most of their time in other apps, so they expect yours to work the same way. When it does, they can just get on with their task instead of learning something new.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">E-wallets in Indonesia ask for a 6-digit PIN on a phone keypad, with 1 2 3 at the top. A calculator puts 7 8 9 at the top. The digits are the same. Only the order changes.</p>
-    <p data-i18n="try2">Type 6 PINs. Some use the phone keypad, and some use the calculator keypad. Type as fast as you can.</p>
+    <p data-i18n="try1">E-wallets in Indonesia ask for a 6-digit PIN on a phone keypad, with 1 2 3 at the top. A calculator, on the other hand, puts 7 8 9 at the top. The digits are exactly the same; only the order changes.</p>
+    <p data-i18n="try2">You'll type 6 PINs as fast as you can, some on the phone keypad and some on the calculator keypad.</p>
 
     <div class="stage">
       <div class="phone jk" id="phone">
@@ -44,7 +44,7 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <p class="k" data-i18n="note">Your taps stay on this device.</p>
+        <p class="k" data-i18n="note">Don't worry, your taps stay on your device.</p>
       </div>
     </div>
 
@@ -52,31 +52,31 @@
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
       <div class="chart" id="chart"></div>
-      <p class="k" data-i18n="chartKey">The bar is your average time. Each dot is one PIN.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <p class="k" data-i18n="chartKey">Each bar is your average time, and each dot is one PIN.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">There is no formula</h2>
-    <p data-i18n="f1">Jakob's law is not a law like Fitts's law or Hick's law. Jakob Nielsen wrote it in 2000 as advice, in a short essay. It has no formula, and no study measures it directly.</p>
-    <p data-i18n="f2">It is still useful, because it rests on research about habits and mental models. People learn a pattern once. Then they use it everywhere, without thinking. A new pattern stops that habit, and people slow down or make errors.</p>
+    <h2 data-i18n="fH">Why there's no formula</h2>
+    <p data-i18n="f1">Unlike Fitts's or Hick's law, Jakob's law isn't something scientists measured. Jakob Nielsen wrote it as advice in a short essay in 2000, so it has no formula and no study that tests it directly.</p>
+    <p data-i18n="f2">Even so, it's useful, because it builds on research about habits. Once people learn a pattern, they use it everywhere without thinking. When an app breaks that habit, they slow down or make mistakes. It's like switching to a car where the turn signal and the wipers swap sides: you know how to drive, yet you keep turning on the wipers.</p>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">GoPay, OVO and DANA all ask for a 6-digit PIN before a payment. A new lending app that asks for a 4-digit PIN, or uses a different keypad, makes people slow down at the moment of payment. In fintech, that moment needs trust.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">GoPay, OVO and DANA all ask for a 6-digit PIN before you pay. So when a new lending app asks for a 4-digit PIN or uses a different keypad, people hesitate right at the moment of payment, which is exactly when a fintech app needs their trust.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Start with the patterns that your users already know. Look at the apps that they use most.</li>
-      <li data-i18n="do2">Change a known pattern only for a clear reason. Then test the change with real users.</li>
-      <li data-i18n="do3">If you must change a big pattern, let people try the new version first, and let them go back.</li>
-      <li data-i18n="do4">Check the market. People in Indonesia and people in the US know different apps.</li>
+      <li data-i18n="do1">Start with the patterns your users already know by looking at the apps they use most.</li>
+      <li data-i18n="do2">Only change a familiar pattern for a clear reason, and then test the change with real users.</li>
+      <li data-i18n="do3">If you must change a big pattern, let people try the new version first and give them a way back.</li>
+      <li data-i18n="do4">Know your market, because people in Indonesia and people in the US are used to different apps.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">It is a rule of thumb, not a measured law. Use it to start, not to end, a design discussion.</li>
-      <li data-i18n="lim2">A known pattern is not always a good pattern. If you copy a pattern, you also copy its problems, dark patterns included.</li>
-      <li data-i18n="lim3">If you follow it too strictly, nothing new can start. Pull-to-refresh was new once.</li>
-      <li data-i18n="lim4">This test is small. If you use a calculator every day, the calculator keypad can be faster for you. That also shows the law: what you know depends on what you use.</li>
+      <li data-i18n="lim1">It's a rule of thumb rather than a measured law, so use it to start a design discussion, not to end one.</li>
+      <li data-i18n="lim2">A familiar pattern isn't always a good one. When you copy a pattern, you also copy its problems, including dark patterns.</li>
+      <li data-i18n="lim3">If everyone followed it strictly, nothing new would ever catch on. After all, pull-to-refresh was new once.</li>
+      <li data-i18n="lim4">This test is small. If you use a calculator every day, its keypad might even be faster for you, which proves the point: what feels familiar depends on what you use.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
@@ -90,7 +90,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.jakob.js"></script>
