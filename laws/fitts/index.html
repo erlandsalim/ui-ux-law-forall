@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Fitts's law</h1>
-      <p class="law" data-i18n="law">The time to tap a target depends on two things: its distance and its size. A big target that is near is fast to tap. A small target that is far is slow to tap.</p>
+      <p class="law" data-i18n="law">Big buttons close to your thumb are quicker to tap, while small buttons far away take longer, because your hand has to travel further and then aim more carefully.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">The phone shows a loan bill. The test shows one pay control at a time. Each control has a different size and position.</p>
-    <p data-i18n="try2">Tap the circle first. Then tap the pay control as fast as you can. Do this 12 times. For the best result, use your phone and your thumb.</p>
+    <p data-i18n="try1">Here's a loan bill on a phone. In each round, the Pay button shows up in a different size and spot, so you can see which one is quickest for you.</p>
+    <p data-i18n="try2">Tap the circle first, then tap Pay as fast as you can. You'll do this 12 times, and it works best on your phone with your thumb.</p>
 
     <div class="stage">
       <div class="phone" id="phone">
@@ -57,8 +57,8 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <label class="opt"><input type="checkbox" id="guides"> <span data-i18n="guides">Show the 24 px and 44 px minimum sizes</span></label>
-        <p class="k" data-i18n="kbd">This test needs a touch screen, a mouse or a trackpad. Your taps stay on this device.</p>
+        <label class="opt"><input type="checkbox" id="guides"> <span data-i18n="guides">Show the minimum button sizes (24 px and 44 px)</span></label>
+        <p class="k" data-i18n="kbd">You need a touch screen, a mouse or a trackpad. Don't worry, your taps stay on your device.</p>
       </div>
     </div>
 
@@ -66,6 +66,7 @@
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
       <div class="stats" id="stats"></div>
+      <p class="k" data-i18n="cmp">For comparison, one blink of an eye takes about 0.1 to 0.4 seconds.</p>
       <div class="legend" id="legend"></div>
       <div class="chart" id="chart"></div>
       <p class="k" id="fitNote"></p>
@@ -73,57 +74,62 @@
         <summary data-i18n="tableS">Show all taps as a table</summary>
         <div id="table"></div>
       </details>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">The formula</h2>
-    <div class="formula">
-      <div class="mono">T = a + b × log₂(D / W + 1)</div>
-      <dl>
-        <dt>T</dt><dd data-i18n="fT">the time to tap the target</dd>
-        <dt>D</dt><dd data-i18n="fD">the distance from the start point to the center of the target</dd>
-        <dt>W</dt><dd data-i18n="fW">the width of the target (on a screen, use the smaller side)</dd>
-        <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from measured taps. They change for each person and device.</dd>
-        <dt>log₂(D/W+1)</dt><dd data-i18n="fID">the difficulty of the target, in bits. A larger number means a harder target.</dd>
-      </dl>
-    </div>
-    <p class="k" data-i18n="fNote">This is the version that most HCI research uses (MacKenzie, 1992). Paul Fitts first wrote it in 1954 with 2D / W in place of D / W + 1.</p>
+    <h2 data-i18n="fH">How it works</h2>
+    <p data-i18n="fAna">Think of parking a car. A wide spot right in front of you is quick to get into. A narrow spot at the end of the street takes longer, because you have to drive there first and then slow down so the car fits. Tapping a button works the same way.</p>
+    <details>
+      <summary data-i18n="fShow">Show the formula</summary>
+      <div class="formula">
+        <div class="mono">T = a + b × log₂(D / W + 1)</div>
+        <dl>
+          <dt>T</dt><dd data-i18n="fT">the time it takes to tap</dd>
+          <dt>D</dt><dd data-i18n="fD">how far your finger has to travel</dd>
+          <dt>W</dt><dd data-i18n="fW">how wide the button is</dd>
+          <dt>a, b</dt><dd data-i18n="fAB">two numbers that come from your own taps, so they're different for every person and device.</dd>
+          <dt>log₂(D/W+1)</dt><dd data-i18n="fID">how hard the button is to hit: the bigger the number, the harder it is. Researchers measure this in "bits".</dd>
+        </dl>
+      </div>
+    </details>
 
-    <h2 data-i18n="cH">Change the size and the distance</h2>
+    <h2 data-i18n="cH">Try other sizes and distances</h2>
     <div class="calc">
       <label><span data-i18n="cW">Width (W)</span><input type="range" id="w" min="12" max="120" value="44"><span class="num mono" id="wv"></span></label>
       <label><span data-i18n="cD">Distance (D)</span><input type="range" id="d" min="40" max="560" value="300"><span class="num mono" id="dv"></span></label>
       <svg id="calcSvg" viewBox="0 0 700 80" aria-hidden="true"></svg>
       <div class="out">
         <div><span class="k" data-i18n="cID">Difficulty</span><b class="num" id="idv"></b></div>
-        <div><span class="k" data-i18n="cT">Predicted time</span><b class="num" id="tv"></b></div>
+        <div><span class="k" data-i18n="cT">Guessed time</span><b class="num" id="tv"></b></div>
       </div>
       <p class="k" id="cSrc" style="margin:8px 0 0"></p>
+      <p class="k" data-i18n="cmp" style="margin:4px 0 0">For comparison, one blink of an eye takes about 0.1 to 0.4 seconds.</p>
     </div>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">Cash App opens on a large number pad. Its Pay and Request buttons are wide and sit near the thumb. The main task needs no small targets.</p>
-    <p data-i18n="real2">Many bill and loan screens put the pay action in a fixed, full-width button at the bottom. An older pattern is a small text link at the top right. The test above compares these patterns on the same screen.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">Many payment apps open straight to a big number pad. The Pay button is wide and sits right under your thumb, so no important button is small.</p>
+    <p data-i18n="real2">Many bill and loan apps keep a wide Pay button fixed at the bottom of the screen. Older apps, on the other hand, used a small text link in the top corner. The test above compares both on the same screen.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Make the main action big. For example, use a full-width "Pay bill" button.</li>
-      <li data-i18n="do2">Put the main action near the hand. On a phone, this is often the lower part of the screen.</li>
-      <li data-i18n="do3">Make each target at least 24 × 24 CSS px. This is the WCAG 2.2 AA minimum. 44 × 44 px is better (WCAG AAA and Apple). Material Design uses 48 × 48 dp.</li>
-      <li data-i18n="do4">Keep space between actions that do different things. "Pay" and "Cancel" must not touch.</li>
-      <li data-i18n="do5">Do not make a dangerous action easy to hit by accident. "Close account" does not need a big button.</li>
-      <li data-i18n="do6">Connect each label to its control. Then a tap on the label also selects the checkbox or the field.</li>
+      <li data-i18n="do1">Make the main button big, like a full-width "Pay bill" button.</li>
+      <li data-i18n="do2">Put it where the thumb already rests, which on a phone is usually the bottom of the screen.</li>
+      <li data-i18n="do3">Make every button at least as big as a fingertip. For designers, that means at least 24 × 24 px (WCAG 2.2 AA), although 44 × 44 px is better (WCAG AAA and Apple). Material Design goes a little bigger, at 48 × 48 dp.</li>
+      <li data-i18n="do4">Leave space between buttons that do different things, so that "Pay" and "Cancel" never touch.</li>
+      <li data-i18n="do5">Buttons that do something risky, like "Close account", don't need to be big or easy to hit.</li>
+      <li data-i18n="do6">Let people tap the words next to a checkbox, not only the tiny box itself. That way, the target gets bigger without changing the design.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">The law predicts time. It does not predict errors. On a touch screen, the finger covers the target, so misses are often the bigger problem.</li>
-      <li data-i18n="lim2">The law does not tell you which action is correct. A big button for the wrong action is still wrong.</li>
-      <li data-i18n="lim3">"Thumb zone" maps are a guide, not a rule. People change how they hold the phone. In research, taps near the center of the screen are the most accurate.</li>
-      <li data-i18n="lim4">This test has only 12 taps, and the first taps are often slow. Your line is an estimate, not an exact value.</li>
+      <li data-i18n="lim1">The law tells you about speed, not mistakes. On a touch screen, though, your finger covers the button, so tapping the wrong spot is often the bigger problem.</li>
+      <li data-i18n="lim2">It also can't tell you which button is the right one. A big button for the wrong action is still wrong.</li>
+      <li data-i18n="lim3">Pictures of "where your thumb reaches" are only a rough guide, because people hold their phones in different ways. In fact, studies show that taps near the middle of the screen are the most accurate.</li>
+      <li data-i18n="lim4">Finally, 12 taps isn't much, and the first few are often slow, so treat your result as a rough guess.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
+    <p class="k" data-i18n="fNote">Most research today uses MacKenzie's version of the formula from 1992, which builds on the first version Paul Fitts wrote in 1954.</p>
     <ul class="src">
       <li>Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. <i>Journal of Experimental Psychology</i>, 47(6), 381–391.</li>
       <li>MacKenzie, I. S. (1992). Fitts' law as a research and design tool in human-computer interaction. <i>Human-Computer Interaction</i>, 7(1), 91–139.</li>
@@ -137,7 +143,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.fitts.js"></script>
