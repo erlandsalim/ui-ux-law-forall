@@ -24,7 +24,7 @@ window.I18N = {
     title: 'Hukum Fitts · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Fitts',
-    law: 'Waktu untuk mencapai sebuah target bergantung pada jarak dan ukurannya. Jadi target sentuh yang penting harus cukup besar, cukup berjarak dari target lain, dan mudah dijangkau. Tata letak, kontras warna dan posisi juga membantu orang menemukannya.',
+    law: 'Waktu untuk mencapai sebuah target bergantung pada jarak dan ukurannya. Semakin dekat dan semakin besar target tujuan, maka akan semakin mudah dijangkau.',
     tryH: 'Coba sendiri',
     try1: 'Ponsel ini menampilkan tagihan pinjaman. Tes menampilkan satu tombol bayar setiap kali. Setiap tombol punya ukuran dan posisi yang berbeda.',
     try2: 'Ketuk lingkaran terlebih dulu. Lalu ketuk tombol bayar secepat mungkin. Ulangi 12 kali. Untuk hasil terbaik, gunakan ponsel dan ibu jari kamu.',
