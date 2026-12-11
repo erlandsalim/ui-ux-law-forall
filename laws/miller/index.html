@@ -22,12 +22,12 @@
   <main>
     <section class="hero">
       <h1 data-i18n="h1">Miller's law</h1>
-      <p class="law" data-i18n="law">People can keep only a few items in short-term memory at the same time. Grouping information into chunks helps people remember more.</p>
+      <p class="law" data-i18n="law">We can only hold a few things in our head at once. That's why grouping information into small chunks makes it much easier to remember.</p>
     </section>
 
     <h2 data-i18n="tryH">Try it</h2>
-    <p data-i18n="try1">To pay a bill, you must often type a 12-digit virtual account number. The app shows the number for 4 seconds. Then you type it from memory.</p>
-    <p data-i18n="try2">Some numbers are one block, like 880812345678. Some are in groups, like 8808 1234 5678. Do this 6 times.</p>
+    <p data-i18n="try1">When you pay a bill, you often have to type a 12-digit virtual account number. In this test, the app shows the number for 4 seconds, and then you type it from memory.</p>
+    <p data-i18n="try2">Some numbers appear as one block, like 880812345678, while others come in groups, like 8808 1234 5678. You'll do this 6 times.</p>
 
     <div class="stage">
       <div class="phone ml" id="phone">
@@ -42,7 +42,7 @@
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
         <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
-        <p class="k" data-i18n="note">Your answers stay on this device.</p>
+        <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
       </div>
     </div>
 
@@ -50,30 +50,30 @@
       <h2 id="resH" tabindex="-1" data-i18n="resH">Your results</h2>
       <p class="summary" id="summary"></p>
       <div class="chart" id="chart"></div>
-      <p class="k" data-i18n="chartKey">The bar is your average number of correct digits, out of 12. Each dot is one try.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Do the test again</button></div>
+      <p class="k" data-i18n="chartKey">Each bar is your average number of correct digits out of 12, and each dot is one try.</p>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
     </section>
 
-    <h2 data-i18n="fH">The number 7 ± 2</h2>
-    <p data-i18n="f1">In 1956, George Miller wrote that people can hold about 7 items, plus or minus 2, in short-term memory. Later research found a smaller number, about 4 chunks (Cowan, 2001).</p>
-    <p data-i18n="f2">A chunk is a group that you remember as one item. "8808" can be one chunk instead of four digits. So the important lesson is not the number 7. It is chunking.</p>
+    <h2 data-i18n="fH">How it works</h2>
+    <p data-i18n="f1">Think of a phone number. Instead of remembering 0812 3456 7890 as twelve separate digits, you remember three short groups, so your memory has far less to carry.</p>
+    <p data-i18n="f2">In 1956, George Miller wrote that people can hold about 7 things in mind, give or take 2. Later research put the number closer to 4 groups (Cowan, 2001). Either way, the useful lesson isn't the exact number but the grouping: "8808" can count as one thing instead of four.</p>
 
-    <h2 data-i18n="realH">In real products</h2>
-    <p data-i18n="real1">Indonesian banks and e-wallets show account numbers and virtual account numbers in groups of 3 or 4 digits. Many apps also add a Copy button next to the number. Then people do not need to remember it at all.</p>
+    <h2 data-i18n="realH">In real apps</h2>
+    <p data-i18n="real1">Indonesian banks and e-wallets show account and virtual account numbers in groups of 3 or 4 digits. Many also put a Copy button next to the number, so people don't have to remember it at all.</p>
 
-    <h2 data-i18n="doH">What to do in your design</h2>
+    <h2 data-i18n="doH">Tips for your own design</h2>
     <ol class="rules">
-      <li data-i18n="do1">Show long numbers in groups of 3 or 4 digits: account numbers, virtual account numbers, phone numbers and card numbers.</li>
-      <li data-i18n="do2">Add a Copy button next to numbers that people must type in another app.</li>
-      <li data-i18n="do3">Show information step by step. Do not make people remember something from one screen to use on the next screen.</li>
-      <li data-i18n="do4">Do not use "7 ± 2" to limit the items in a menu. People can see a menu, so they do not need to remember it.</li>
+      <li data-i18n="do1">Show long numbers in groups of 3 or 4 digits, whether they're account numbers, virtual account numbers, phone numbers or card numbers.</li>
+      <li data-i18n="do2">Add a Copy button next to any number people have to type into another app.</li>
+      <li data-i18n="do3">Show information step by step, and don't make people remember something from one screen to use on the next.</li>
+      <li data-i18n="do4">Don't use "7 ± 2" to limit the items in a menu. People can see a menu, so they don't need to remember it.</li>
     </ol>
 
-    <h2 data-i18n="limH">Limits of this law</h2>
+    <h2 data-i18n="limH">What this law doesn't cover</h2>
     <ul class="rules">
-      <li data-i18n="lim1">The "7" is not exact. It changes with the type of item, and most research today says about 4 chunks.</li>
-      <li data-i18n="lim2">Groups help only when they are the same each time. If the groups change from screen to screen, people must check the number again.</li>
-      <li data-i18n="lim3">In this test, typing errors also count as memory errors. With only 6 tries, your result is an estimate.</li>
+      <li data-i18n="lim1">The "7" isn't exact. It depends on what kind of thing you're remembering, and most research today says it's closer to 4 groups.</li>
+      <li data-i18n="lim2">Groups only help when they stay the same. If they change from screen to screen, people have to check the number all over again.</li>
+      <li data-i18n="lim3">In this test, a typo also counts as a memory slip, and 6 tries isn't many, so treat your result as a rough guess.</li>
     </ul>
 
     <h2 data-i18n="srcH">Sources</h2>
@@ -87,7 +87,7 @@
   </main>
 
   <footer>
-    <p data-i18n-html="foot">The text and examples on this page are our own. Nothing you do on this page is sent or stored. <a href="../../" data-keep-lang>All laws</a></p>
+    <p data-i18n-html="foot">We wrote all the text and examples here ourselves, and nothing you do on this page is sent anywhere or saved. <a href="../../" data-keep-lang>All laws</a></p>
   </footer>
 </div>
 <script src="i18n.miller.js"></script>

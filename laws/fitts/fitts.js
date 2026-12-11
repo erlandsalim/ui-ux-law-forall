@@ -19,6 +19,8 @@
   const center = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const round = (v, d = 0) => Number(v.toFixed(d));
+  const sec = v => (v / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  const dec = v => v.toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { maximumFractionDigits: 2 });
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
 
   function setStatus() {
@@ -140,12 +142,12 @@
     if (!results.length) return;
     const full = mean('full'), link = mean('link');
     $('#summary').textContent = full < link
-      ? t('sumFaster', { full: fmt(full), link: fmt(link), pct: Math.round((1 - full / link) * 100) })
+      ? t('sumFaster', { full: sec(full), link: sec(link), pct: Math.round((1 - full / link) * 100) })
       : t('sumNot');
 
     $('#stats').innerHTML = CONDS.map(c => `
       <div class="stat"><div class="k"><i class="sw" style="background:${COLOR[c]}"></i>${t('c_' + c)}</div>
-      <div class="v num">${t('ms', { v: fmt(mean(c)) })}</div>
+      <div class="v num">${t('ms', { v: sec(mean(c)) })}</div>
       <div class="k">${t('avg')} · ${t('misses', { n: mean(c, 'misses') })}</div></div>`).join('');
 
     $('#legend').innerHTML = CONDS.map(c => `<span><i style="background:${COLOR[c]}"></i>${t('c_' + c)}</span>`).join('')
@@ -154,11 +156,11 @@
     renderChart();
 
     $('#fitNote').textContent = fit
-      ? t('fitOk', { a: fmt(fit.a), b: fmt(fit.b), r2: Math.round(fit.r2 * 100), dev: t('dev_' + (['touch', 'pen'].includes(device) ? device : 'mouse')) })
+      ? t('fitOk', { dev: t('dev_' + (['touch', 'pen'].includes(device) ? device : 'mouse')) })
       : t('fitBad');
 
     $('#table').innerHTML = `<table><thead><tr><th>${t('thN')}</th><th>${t('thT')}</th><th class="r">${t('thD')}</th><th class="r">${t('thW')}</th><th class="r">${t('thID')}</th><th class="r">${t('thMT')}</th><th class="r">${t('thM')}</th></tr></thead><tbody>`
-      + results.map((r, i) => `<tr><td>${i + 1}</td><td>${t('c_' + r.c)}</td><td class="r num">${fmt(r.D)}</td><td class="r num">${fmt(r.W)}</td><td class="r num">${round(r.ID, 2)}</td><td class="r num">${fmt(r.mt)}</td><td class="r num">${r.misses}</td></tr>`).join('')
+      + results.map((r, i) => `<tr><td>${i + 1}</td><td>${t('c_' + r.c)}</td><td class="r num">${fmt(r.D)}</td><td class="r num">${fmt(r.W)}</td><td class="r num">${dec(r.ID)}</td><td class="r num">${sec(r.mt)}</td><td class="r num">${r.misses}</td></tr>`).join('')
       + '</tbody></table>';
   }
 
@@ -170,7 +172,7 @@
     const yStep = nice(Math.max(...results.map(r => r.mt)) / 4), yMax = yStep * Math.ceil(Math.max(...results.map(r => r.mt)) / yStep);
     const x = v => L + v / xMax * (W - L - R), y = v => H - B - v / yMax * (H - T - B);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('axX')} / ${t('axY')}">`;
-    for (let v = 0; v <= yMax + 1e-9; v += yStep) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    for (let v = 0; v <= yMax + 1e-9; v += yStep) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${sec(v)}</text>`;
     for (let v = 0; v <= xMax; v++) s += `<text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`;
     s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${t('axX')}</text>`;
     s += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${t('axY')}</text>`;
@@ -180,7 +182,7 @@
       s += `<line class="fit" x1="${x(x0)}" y1="${y(cl(fit.a + fit.b * x0))}" x2="${x(x1)}" y2="${y(cl(fit.a + fit.b * x1))}"/>`;
     }
     results.forEach((r, i) => {
-      const tip = t('tipDot', { c: t('c_' + r.c), mt: fmt(r.mt), id: round(r.ID, 2) });
+      const tip = t('tipDot', { c: t('c_' + r.c), mt: sec(r.mt), id: dec(r.ID) });
       s += `<circle class="dot" tabindex="0" r="6" cx="${x(r.ID)}" cy="${y(r.mt)}" fill="${COLOR[r.c]}" data-tip="${tip}" aria-label="${tip}"><title>${tip}</title></circle>`;
     });
     s += '</svg><div class="tip" id="tip"></div>';
@@ -205,8 +207,8 @@
     const id = Math.log2(d / w + 1), m = fit || EX;
     $('#wv').textContent = w + ' px';
     $('#dv').textContent = d + ' px';
-    $('#idv').textContent = t('bits', { v: round(id, 2) });
-    $('#tv').textContent = t('ms', { v: fmt(m.a + m.b * id) });
+    $('#idv').textContent = t('bits', { v: dec(id) });
+    $('#tv').textContent = t('ms', { v: sec(m.a + m.b * id) });
     $('#cSrc').textContent = fit ? t('srcYou') : t('srcEx');
     const h = Math.min(w, 64);
     $('#calcSvg').innerHTML = `<circle cx="20" cy="40" r="8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>`

@@ -10,6 +10,7 @@
   let trials = [], idx = -1, phase = 'idle', t0 = 0, want = '', results = [];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sec = v => (v / 1000).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
   const fmt = v => Math.round(v).toLocaleString(window.i18n.lang === 'id' ? 'id-ID' : 'en-US');
   const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const tile = (s, hl) => `<button type="button" class="vr-tile${hl ? ' hl' : ''}" tabindex="-1" data-s="${s}"><i aria-hidden="true">${t('s_' + s)[0]}</i><span>${t('s_' + s)}</span>${hl ? `<b>${t('promo')}</b>` : ''}</button>`;
@@ -63,10 +64,10 @@
   function render() {
     if (!results.length) return;
     const errs = results.filter(r => !r.ok).length;
-    $('#summary').textContent = t('sum', { a: fmt(ms('target')), b: fmt(ms('none')), c: fmt(ms('other')) }) + ' ' + t(ms('target') < ms('none') && ms('other') > ms('none') ? 'sumYes' : 'sumNo') + (errs ? ' ' + t('errs', { n: errs }) : '');
+    $('#summary').textContent = t('sum', { a: sec(ms('target')), b: sec(ms('none')), c: sec(ms('other')) }) + ' ' + t(ms('target') < ms('none') && ms('other') > ms('none') ? 'sumYes' : 'sumNo') + (errs ? ' ' + t('errs', { n: errs }) : '');
     const top = Math.max(...results.filter(r => r.ok).map(r => r.ms), 1000), step = top > 3000 ? 1000 : 500;
-    renderBars($('#chart'), CASES.map(c => ({ label: t('c_' + c), value: ms(c), color: COLOR[c], text: t('msv', { v: fmt(ms(c)) }), dots: results.filter(r => r.c === c && r.ok).map(r => r.ms) })),
-      { max: step * Math.ceil(top / step), step, fmt: v => fmt(v), axis: t('axX') });
+    renderBars($('#chart'), CASES.map(c => ({ label: t('c_' + c), value: ms(c), color: COLOR[c], text: t('msv', { v: sec(ms(c)) }), dots: results.filter(r => r.c === c && r.ok).map(r => r.ms) })),
+      { max: step * Math.ceil(top / step), step, fmt: v => sec(v), axis: t('axX') });
   }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => phase === 'done' && render(), 150); });
   document.addEventListener('langchange', () => { setStatus(); if (phase === 'done') { preview(); render(); } else if (phase === 'idle') preview(); });
