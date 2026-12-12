@@ -23,7 +23,7 @@ window.I18N = {
     try2: 'Sebagian nomor muncul sebagai satu blok, seperti 880812345678, sedangkan yang lain dalam kelompok, seperti 8808 1234 5678. Kamu akan melakukannya 6 kali.',
     scrTitle: 'Bayar dengan virtual account', scrVa: 'Nomor virtual account', goTxt: 'Tampilkan nomor', ansLabel: 'Ketik nomornya',
     start: 'Mulai tes', note: 'Tenang saja, jawaban kamu tetap di perangkat kamu.', resH: 'Hasil kamu', again: 'Coba lagi',
-    chartKey: 'Setiap batang adalah rata-rata digit yang benar dari 12, dan setiap titik adalah satu percobaan.',
+    chartKey: 'Setiap batang adalah rata-rata jumlah digit yang benar (dari 12), dan setiap titik adalah satu percobaan.',
     k_chunk: 'Dalam kelompok', k_block: 'Satu blok',
     idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     ready: 'Nomor {n} dari {total} ({kind}): ketuk "Tampilkan nomor".',
@@ -37,7 +37,7 @@ window.I18N = {
     axX: 'Digit yang benar (dari 12)',
     fH: 'Cara kerjanya',
     f1: 'Coba ingat nomor HP. Daripada mengingat 0812 3456 7890 sebagai dua belas angka terpisah, kamu cukup mengingat tiga kelompok pendek, jadi ingatan kamu jauh lebih ringan.',
-    f2: 'Pada tahun 1956, George Miller menulis bahwa orang bisa mengingat sekitar 7 hal sekaligus, kurang atau lebih 2. Riset berikutnya menemukan angka yang lebih kecil, sekitar 4 kelompok (Cowan, 2001). Apa pun angkanya, pelajaran pentingnya bukan angka pastinya, tapi pengelompokannya: "8808" bisa dihitung sebagai satu hal, bukan empat.',
+    f2: 'Pada tahun 1956, George Miller menulis bahwa orang bisa mengingat sekitar 7 hal sekaligus, plus-minus 2. Riset berikutnya menemukan angka yang lebih kecil, sekitar 4 kelompok (Cowan, 2001). Apa pun angkanya, pelajaran pentingnya bukan angka pastinya, tapi pengelompokannya: "8808" bisa dihitung sebagai satu hal, bukan empat.',
     realH: 'Di aplikasi sungguhan',
     real1: 'Bank dan e-wallet di Indonesia menampilkan nomor rekening dan virtual account dalam kelompok 3 atau 4 digit. Banyak juga yang menaruh tombol Salin di samping nomornya, jadi orang tidak perlu mengingatnya sama sekali.',
     doH: 'Tips untuk desain kamu',
@@ -50,6 +50,6 @@ window.I18N = {
     lim2: 'Kelompok hanya membantu kalau bentuknya selalu sama. Kalau kelompoknya berubah dari layar ke layar, orang harus mengecek nomornya dari awal lagi.',
     lim3: 'Di tes ini, salah ketik juga dihitung sebagai salah ingat, dan 6 percobaan itu sedikit, jadi anggap hasil kamu sebagai perkiraan kasar.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

@@ -54,6 +54,6 @@ window.I18N = {
     lim3: 'Kalau semua orang mengikutinya terlalu ketat, tidak akan ada hal baru yang muncul. Lagi pula, pull-to-refresh dulu juga hal baru.',
     lim4: 'Tes ini kecil. Kalau kamu memakai kalkulator setiap hari, keypad kalkulator malah bisa lebih cepat untuk kamu, dan itu justru membuktikan hukumnya: yang terasa familiar bergantung pada apa yang biasa kamu pakai.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

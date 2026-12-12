@@ -50,6 +50,6 @@ window.I18N = {
     lim2: 'Momen buruk juga lebih membekas daripada momen baik dengan kadar yang sama.',
     lim3: 'Tes ini hanya punya satu pasang pemeriksaan, jadi jawaban kamu hanyalah satu contoh, bukan pengukuran.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

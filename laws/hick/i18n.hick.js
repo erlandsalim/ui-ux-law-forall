@@ -25,7 +25,7 @@ window.I18N = {
     title: 'Hukum Hick · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Hick',
-    law: 'Makin banyak pilihan yang kamu lihat, makin lama kamu memilih. Meskipun begitu, tambahan waktunya makin kecil saat daftarnya makin panjang, jadi dari 4 ke 8 pilihan menambah waktu kira-kira sama dengan dari 2 ke 4 pilihan.',
+    law: 'Makin banyak pilihan yang kamu lihat, makin lama kamu memilih. Meskipun begitu, tambahan waktunya makin kecil saat daftarnya makin panjang, jadi naik dari 4 ke 8 pilihan menambah waktu kira-kira sama banyaknya dengan naik dari 2 ke 4 pilihan.',
     tryH: 'Coba sendiri',
     try1: 'Aplikasi paylater meminta kamu memilih tenor, yaitu berapa bulan kamu mencicil. Di setiap putaran, ponsel menampilkan 2, 4, atau 8 pilihan.',
     try2: 'Ketuk "Tampilkan pilihan", lalu ketuk tenor yang diminta secepat yang kamu bisa. Kamu akan melakukannya 12 kali.',
@@ -59,14 +59,14 @@ window.I18N = {
     do2: 'Susun pilihan dalam urutan yang sudah dikenal orang, misalnya dari tenor terpendek ke terpanjang.',
     do3: 'Pakai label yang bisa dibaca sekilas. "6 bulan" jauh lebih jelas daripada "Paket B".',
     do4: 'Kalau menyangkut uang, tampilkan total biaya di samping setiap pilihan. Di sini tujuannya supaya orang paham pilihannya, walaupun mereka jadi sedikit lebih lama memilih.',
-    do5: 'Jangan memilihkan opsi termahal dari awal hanya supaya orang cepat memilih. Itu dark pattern, yaitu trik desain yang merugikan pengguna.',
+    do5: 'Jangan menandai pilihan termahal dari awal hanya supaya orang cepat memilih. Itu dark pattern, yaitu trik desain yang merugikan pengguna.',
     limH: 'Yang tidak dicakup hukum ini',
     lim1: 'Hukum ini tentang reaksi cepat terhadap pilihan yang sudah kamu kenal. Berpikir dengan teliti, misalnya membandingkan tawaran pinjaman, lain ceritanya: waktunya jauh lebih lama dan bertambah jauh lebih cepat untuk setiap pilihan.',
-    lim2: 'Kalau orang belum kenal pilihannya, mereka membaca satu per satu. Akibatnya, waktunya bertambah lurus terus dan tidak melandai (Landauer & Nachbar, 1985).',
+    lim2: 'Kalau orang belum kenal pilihannya, mereka membaca satu per satu. Akibatnya, waktunya terus bertambah dengan laju yang sama dan tidak melandai (Landauer & Nachbar, 1985).',
     lim3: 'Mungkin kamu pernah dengar bahwa terlalu banyak pilihan membuat orang jadi tidak membeli ("choice overload"). Itu gagasan yang berbeda, dan tinjauan atas 50 eksperimen menemukan efek rata-ratanya mendekati nol (Scheibehenne dkk., 2010).',
     lim4: 'Waktu kamu juga termasuk gerakan jari ke pilihan. Dengan 8 pilihan, sebagian letaknya lebih jauh, jadi hukum Fitts ikut menambah sedikit waktu.',
     lim5: '12 ketukan itu sedikit, jadi anggap kurva kamu sebagai perkiraan kasar.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

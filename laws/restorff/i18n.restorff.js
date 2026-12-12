@@ -56,6 +56,6 @@ window.I18N = {
     lim2: 'Semuanya tergantung kontras. Sorotan yang terlalu lemah tidak berpengaruh, tapi sorotan yang terlalu kuat malah terlihat seperti iklan.',
     lim3: 'Tes ini hanya punya 9 ketukan, 3 untuk setiap kasus, jadi anggap hasil kamu sebagai perkiraan kasar.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

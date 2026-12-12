@@ -39,7 +39,7 @@ window.I18N = {
     realH: 'Di aplikasi sungguhan',
     real1: 'Cek saldo, bayar pakai QR, dan konfirmasi transfer adalah saat-saat kamu menunggu aplikasi. Karena itu, banyak aplikasi bank dan e-wallet langsung menampilkan layar sementara atau animasi pendek, lalu memuat data aslinya. Respons pertamanya cepat, walaupun datanya belum.',
     doH: 'Tips untuk desain kamu',
-    do1: 'Respons setiap ketukan dalam waktu kurang dari 0,4 detik. Kalau hasil aslinya lebih lama, langsung tampilkan sesuatu, misalnya efek tombol ditekan, spinner, atau layar sementara.',
+    do1: 'Beri respons untuk setiap ketukan dalam waktu kurang dari 0,4 detik. Kalau hasil aslinya lebih lama, langsung tampilkan sesuatu, misalnya efek tombol ditekan, spinner, atau layar sementara.',
     do2: 'Untuk waktu tunggu 1 sampai 10 detik, tampilkan progres. Kalau lebih lama, jelaskan apa yang sedang terjadi dan biarkan orang melakukan hal lain sambil menunggu.',
     do3: 'Jangan tampilkan "Berhasil" sebelum server mengonfirmasi, terutama soal uang, karena jawaban cepat yang salah lebih buruk daripada jawaban lambat yang benar.',
     do4: 'Jeda pendek yang jujur bisa membuat sebuah pemeriksaan terasa teliti, misalnya "Memeriksa akun kamu". Meskipun begitu, jangan menambah jeda palsu hanya supaya terlihat sibuk.',
@@ -48,6 +48,6 @@ window.I18N = {
     lim2: 'Seberapa cepat aplikasi terasa juga tergantung harapan orang. Pembayaran bisa butuh beberapa detik dan tetap terasa wajar, sedangkan keyboard yang telat 0,4 detik terasa rusak.',
     lim3: 'Di tes ini, kamu tahu jedanya buatan dan kamu hanya menjawab 8 kali, jadi hasil kamu hanyalah contoh, bukan pengukuran.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };
