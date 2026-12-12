@@ -3,7 +3,7 @@
 window.I18N = {
   en: {
     kp_phone: 'Phone keypad', kp_calc: 'Calculator keypad',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     ready: 'PIN {n} of {total}, {kp}. Tap "Show PIN".',
     type: 'Type the PIN as fast as you can.',
     done: 'All done! Your results are below.',
@@ -28,7 +28,7 @@ window.I18N = {
     resH: 'Hasil kamu', again: 'Coba lagi',
     chartKey: 'Setiap batang adalah waktu rata-rata kamu, dan setiap titik adalah satu PIN.',
     kp_phone: 'Keypad ponsel', kp_calc: 'Keypad kalkulator',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     ready: 'PIN {n} dari {total}, {kp}. Ketuk "Tampilkan PIN".',
     type: 'Ketik PIN secepat yang kamu bisa.',
     done: 'Selesai! Hasil kamu ada di bawah.',

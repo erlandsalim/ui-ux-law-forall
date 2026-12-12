@@ -26,7 +26,7 @@
   function start() {
     order = Math.random() < .5 ? ['S', 'L'] : ['L', 'S']; idx = -1; pick = null;
     $('#startBtn').hidden = true;
-    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
   }
   function next() {

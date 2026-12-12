@@ -4,7 +4,7 @@ window.I18N = {
   en: {
     months: '{n} months', month1: '30 days',
     ask: 'Tap: {v}',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     tapStart: 'Round {n} of {total}: tap "Show options".',
     tapTarget: 'Now tap the tenor that the screen asks for.',
     done: 'All done! Your results are below.',
@@ -34,7 +34,7 @@ window.I18N = {
     resH: 'Hasil kamu', again: 'Coba lagi',
     months: '{n} bulan', month1: '30 hari',
     ask: 'Ketuk: {v}',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     tapStart: 'Putaran {n} dari {total}: ketuk "Tampilkan pilihan".',
     tapTarget: 'Sekarang ketuk tenor yang diminta layar.',
     done: 'Selesai! Hasil kamu ada di bawah.',

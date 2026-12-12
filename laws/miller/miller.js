@@ -19,7 +19,7 @@
     const first = Math.random() < .5 ? 'chunk' : 'block', other = first === 'chunk' ? 'block' : 'chunk';
     trials = Array.from({ length: EACH * 2 }, (_, i) => i % 2 ? other : first); idx = -1; results = [];
     $('#startBtn').hidden = true;
-    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
   }
   function next() {

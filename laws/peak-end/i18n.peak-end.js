@@ -2,7 +2,7 @@
 window.I18N = {
   en: {
     pick1: 'Check 1', pick2: 'Check 2', goTxt: 'Start check', goN: 'Start check {n}',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     ready: 'Tap "Start check {n}".',
     run: 'Watch the progress bar.',
     pickS: 'Which check felt shorter?',
@@ -25,7 +25,7 @@ window.I18N = {
     start: 'Mulai tes', note: 'Tenang saja, jawaban kamu tetap di perangkat kamu.', resH: 'Hasil kamu', again: 'Coba lagi',
     chartKey: 'Batang menunjukkan berapa lama setiap pemeriksaan sebenarnya, dan tanda ✓ menunjukkan yang kamu pilih.',
     pick1: 'Pemeriksaan 1', pick2: 'Pemeriksaan 2', goTxt: 'Mulai pemeriksaan', goN: 'Mulai pemeriksaan {n}',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     ready: 'Ketuk "Mulai pemeriksaan {n}".',
     run: 'Perhatikan progress bar-nya.',
     pickS: 'Pemeriksaan mana yang terasa lebih singkat?',

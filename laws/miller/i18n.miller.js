@@ -2,7 +2,7 @@
 window.I18N = {
   en: {
     k_chunk: 'In groups', k_block: 'One block',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     ready: 'Number {n} of {total} ({kind}): tap "Show number".',
     show: 'Remember the number.',
     type: 'Type the number, then tap "Check".',
@@ -25,7 +25,7 @@ window.I18N = {
     start: 'Mulai tes', note: 'Tenang saja, jawaban kamu tetap di perangkat kamu.', resH: 'Hasil kamu', again: 'Coba lagi',
     chartKey: 'Setiap batang adalah rata-rata digit yang benar dari 12, dan setiap titik adalah satu percobaan.',
     k_chunk: 'Dalam kelompok', k_block: 'Satu blok',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     ready: 'Nomor {n} dari {total} ({kind}): ketuk "Tampilkan nomor".',
     show: 'Ingat nomornya.',
     type: 'Ketik nomornya, lalu ketuk "Periksa".',

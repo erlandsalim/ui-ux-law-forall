@@ -1,7 +1,7 @@
 // Text for the Doherty threshold page. Static English text is in index.html.
 window.I18N = {
   en: {
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     ready: 'Round {n} of {total}: tap "Show balance".',
     wait: 'Wait for the balance.',
     rateS: 'How did it feel?',
@@ -23,7 +23,7 @@ window.I18N = {
     scrTitle: 'Dompet saya', scrBal: 'Saldo', goTxt: 'Lihat saldo', rFast: 'Instan', rSlow: 'Lambat',
     start: 'Mulai tes', note: 'Tenang saja, jawaban kamu tetap di perangkat kamu.', resH: 'Hasil kamu', again: 'Coba lagi',
     chartKey: 'Setiap batang menunjukkan seberapa sering sebuah jeda terasa instan. Batang biru 0,4 detik atau kurang, dan batang oranye lebih lama dari itu.',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     ready: 'Putaran {n} dari {total}: ketuk "Lihat saldo".',
     wait: 'Tunggu saldonya muncul.',
     rateS: 'Bagaimana rasanya?',

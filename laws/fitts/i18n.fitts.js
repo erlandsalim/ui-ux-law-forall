@@ -3,7 +3,7 @@
 window.I18N = {
   en: {
     c_link: 'Small link, top', c_btn: 'Round button, top', c_chip: 'Small button, middle', c_full: 'Full-width button, bottom',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: 'Tap "Start the test" on the screen when you\'re ready.',
     tapStart: 'Round {n} of {total}: tap the circle.',
     tapTarget: 'Now tap "Pay" as fast as you can.',
     done: 'All done! Your results are below.',
@@ -63,7 +63,7 @@ window.I18N = {
     srcH: 'Sumber',
     foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>',
     c_link: 'Tautan kecil, atas', c_btn: 'Tombol bulat, atas', c_chip: 'Tombol kecil, tengah', c_full: 'Tombol lebar, bawah',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: 'Ketuk "Mulai tes" di layar kalau sudah siap.',
     tapStart: 'Putaran {n} dari {total}: ketuk lingkaran.',
     tapTarget: 'Sekarang ketuk "Bayar" secepat mungkin.',
     done: 'Selesai! Hasil kamu ada di bawah.',

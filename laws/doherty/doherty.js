@@ -20,7 +20,7 @@
   function start() {
     trials = shuffle(DELAYS.flatMap(d => Array(EACH).fill(d))); idx = -1; results = [];
     $('#startBtn').hidden = true;
-    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
   }
   function next() {
