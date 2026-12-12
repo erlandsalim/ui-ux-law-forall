@@ -27,10 +27,11 @@
 
     <h2 data-i18n="tryH">Try it</h2>
     <p data-i18n="try1">An e-wallet hides your balance. When you tap "Show balance", the app answers after a short delay, and the delay changes each time.</p>
-    <p data-i18n="try2">Tap "Show balance", then tell us how the answer felt: instant or slow. You'll do this 8 times.</p>
+    <p data-i18n="try2">Tap "Show balance", then tell us how the answer felt: instant or slow. On a computer, click instead. You'll do this 8 times.</p>
 
     <div class="stage">
       <div class="phone dk" id="phone">
+        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
         <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">My wallet</span></div>
         <div class="app-card" style="top:60px"><div class="k" data-i18n="scrBal">Balance</div><div class="amt num" id="bal">Rp ••••••</div></div>
         <div class="app-q" id="q"></div>
@@ -41,7 +42,6 @@
       <div class="side">
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
         <p class="k" data-i18n="note">Don't worry, your answers stay on your device.</p>
       </div>
     </div>
@@ -51,7 +51,7 @@
       <p class="summary" id="summary"></p>
       <div class="chart" id="chart"></div>
       <p class="k" data-i18n="chartKey">Each bar shows how often a delay felt instant. Blue bars are 0.4 seconds or less, and orange bars are longer.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button><a class="b pri" href="../fitts/" data-keep-lang><span data-i18n="nextBtn">Back to the first law</span>&nbsp;<span aria-hidden="true">→</span></a></div>
     </section>
 
     <h2 data-i18n="fH">Where 0.4 seconds comes from</h2>
@@ -84,6 +84,11 @@
       <li>Shihab, K. <a href="https://keanshihab.medium.com/20-law-of-ux-explained-discussed-in-indonesia-4e71cd20bc5e">20 Law of UX explained &amp; discussed in Indonesia</a>. Medium.</li>
       <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 10. O'Reilly Media.</li>
     </ul>
+    <a class="next" href="../fitts/" data-keep-lang>
+      <span class="k" data-i18n="nextK">Back to the first law</span>
+      <b data-i18n="nextN">Fitts's law</b>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer>

@@ -36,7 +36,7 @@
     idx = -1; results = [];
     phone.classList.add('live');
     $('#startBtn').hidden = true;
-    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
   }
 

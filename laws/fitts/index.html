@@ -27,10 +27,11 @@
 
     <h2 data-i18n="tryH">Try it</h2>
     <p data-i18n="try1">Here's a loan bill on a phone. In each round, the Pay button shows up in a different size and spot, so you can see which one is quickest for you.</p>
-    <p data-i18n="try2">Tap the circle first, then tap Pay as fast as you can. You'll do this 12 times, and it works best on your phone with your thumb.</p>
+    <p data-i18n="try2">Tap the circle first, then tap Pay as fast as you can. On a computer, click instead. You'll do this 12 times, and it works best on your phone with your thumb.</p>
 
     <div class="stage">
       <div class="phone" id="phone">
+        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
         <div class="scr" aria-hidden="true">
           <div class="bar" data-i18n="scrBar">Bill</div>
           <div class="card">
@@ -56,7 +57,6 @@
       <div class="side">
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
         <label class="opt"><input type="checkbox" id="guides"> <span data-i18n="guides">Show the minimum button sizes (24 px and 44 px)</span></label>
         <p class="k" data-i18n="kbd">You need a touch screen, a mouse or a trackpad. Don't worry, your taps stay on your device.</p>
       </div>
@@ -74,7 +74,7 @@
         <summary data-i18n="tableS">Show all taps as a table</summary>
         <div id="table"></div>
       </details>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button><a class="b pri" href="../hick/" data-keep-lang><span data-i18n="nextBtn">Next law</span>&nbsp;<span aria-hidden="true">→</span></a></div>
     </section>
 
     <h2 data-i18n="fH">How it works</h2>
@@ -140,6 +140,11 @@
       <li>Shihab, K. <a href="https://keanshihab.medium.com/20-law-of-ux-explained-discussed-in-indonesia-4e71cd20bc5e">20 Law of UX explained &amp; discussed in Indonesia</a>. Medium.</li>
       <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 2. O'Reilly Media.</li>
     </ul>
+    <a class="next" href="../hick/" data-keep-lang>
+      <span class="k" data-i18n="nextK">Next law</span>
+      <b data-i18n="nextN">Hick's law</b>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer>

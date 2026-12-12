@@ -23,7 +23,7 @@
   function start() {
     trials = shuffle(CASES.flatMap(c => Array(EACH).fill(c))); idx = -1; results = [];
     $('#startBtn').hidden = true;
-    phone.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    $('.stage').scrollIntoView({ block: innerWidth <= 700 ? 'start' : 'center', behavior: reduced() ? 'auto' : 'smooth' });
     next();
   }
   function next() {

@@ -2,7 +2,7 @@
 window.I18N = {
   en: {
     k_chunk: 'In groups', k_block: 'One block',
-    idle: 'Tap "Start the test" when you\'re ready.',
+    idle: '',
     ready: 'Number {n} of {total} ({kind}): tap "Show number".',
     show: 'Remember the number.',
     type: 'Type the number, then tap "Check".',
@@ -14,6 +14,7 @@ window.I18N = {
     axX: 'Correct digits (of 12)'
   },
   id: {
+    nextBtn: 'Hukum berikutnya', nextK: 'Hukum berikutnya', nextN: 'Efek von Restorff',
     title: 'Hukum Miller · Hukum UX untuk semua',
     site: 'Hukum UX untuk semua',
     h1: 'Hukum Miller',
@@ -22,25 +23,25 @@ window.I18N = {
     try1: 'Saat membayar tagihan, kamu sering harus mengetik nomor virtual account 12 digit. Di tes ini, aplikasi menampilkan nomornya selama 4 detik, lalu kamu mengetiknya dari ingatan.',
     try2: 'Sebagian nomor muncul sebagai satu blok, seperti 880812345678, sedangkan yang lain dalam kelompok, seperti 8808 1234 5678. Kamu akan melakukannya 6 kali.',
     scrTitle: 'Bayar dengan virtual account', scrVa: 'Nomor virtual account', goTxt: 'Tampilkan nomor', ansLabel: 'Ketik nomornya',
-    start: 'Mulai tes', note: 'Tenang saja, jawaban kamu tetap di perangkat kamu.', resH: 'Hasil kamu', again: 'Coba lagi',
-    chartKey: 'Setiap batang adalah rata-rata digit yang benar dari 12, dan setiap titik adalah satu percobaan.',
+    start: 'Mulai tes', note: 'Tenang saja, jawabanmu tetap di perangkatmu.', resH: 'Hasilmu', again: 'Coba lagi',
+    chartKey: 'Setiap batang adalah rata-rata jumlah digit yang benar (dari 12), dan setiap titik adalah satu percobaan.',
     k_chunk: 'Dalam kelompok', k_block: 'Satu blok',
-    idle: 'Ketuk "Mulai tes" kalau sudah siap.',
+    idle: '',
     ready: 'Nomor {n} dari {total} ({kind}): ketuk "Tampilkan nomor".',
     show: 'Ingat nomornya.',
     type: 'Ketik nomornya, lalu ketuk "Periksa".',
-    done: 'Selesai! Hasil kamu ada di bawah.',
+    done: 'Selesai! Hasilmu ada di bawah.',
     check: 'Periksa', score: 'Kamu benar {n} dari 12 digit.',
     sum: 'Rata-rata, kamu mengingat {c} dari 12 digit saat nomornya dikelompokkan, tapi hanya {b} saat nomornya satu blok.',
     sumYes: 'Kelompok membantu, karena 3 kelompok pendek lebih mudah diingat daripada 12 digit terpisah.',
-    sumNo: 'Kali ini, kelompok tidak membantu kamu. Itu bisa terjadi karena hanya ada 6 percobaan, jadi coba sekali lagi, ya.',
+    sumNo: 'Kali ini, kelompok tidak membantumu. Itu bisa terjadi karena hanya ada 6 percobaan, jadi coba sekali lagi, ya.',
     axX: 'Digit yang benar (dari 12)',
     fH: 'Cara kerjanya',
-    f1: 'Coba ingat nomor HP. Daripada mengingat 0812 3456 7890 sebagai dua belas angka terpisah, kamu cukup mengingat tiga kelompok pendek, jadi ingatan kamu jauh lebih ringan.',
-    f2: 'Pada tahun 1956, George Miller menulis bahwa orang bisa mengingat sekitar 7 hal sekaligus, kurang atau lebih 2. Riset berikutnya menemukan angka yang lebih kecil, sekitar 4 kelompok (Cowan, 2001). Apa pun angkanya, pelajaran pentingnya bukan angka pastinya, tapi pengelompokannya: "8808" bisa dihitung sebagai satu hal, bukan empat.',
+    f1: 'Coba ingat nomor HP. Daripada mengingat 0812 3456 7890 sebagai dua belas angka terpisah, kamu cukup mengingat tiga kelompok pendek, jadi ingatanmu jauh lebih ringan.',
+    f2: 'Pada tahun 1956, George Miller menulis bahwa orang bisa mengingat sekitar 7 hal sekaligus, plus-minus 2. Riset berikutnya menemukan angka yang lebih kecil, sekitar 4 kelompok (Cowan, 2001). Apa pun angkanya, pelajaran pentingnya bukan angka pastinya, tapi pengelompokannya: "8808" bisa dihitung sebagai satu hal, bukan empat.',
     realH: 'Di aplikasi sungguhan',
     real1: 'Bank dan e-wallet di Indonesia menampilkan nomor rekening dan virtual account dalam kelompok 3 atau 4 digit. Banyak juga yang menaruh tombol Salin di samping nomornya, jadi orang tidak perlu mengingatnya sama sekali.',
-    doH: 'Tips untuk desain kamu',
+    doH: 'Tips untuk desainmu',
     do1: 'Tampilkan nomor panjang dalam kelompok 3 atau 4 digit, baik itu nomor rekening, virtual account, nomor HP, maupun nomor kartu.',
     do2: 'Tambahkan tombol Salin di samping nomor yang harus diketik orang di aplikasi lain.',
     do3: 'Sajikan informasi selangkah demi selangkah, dan jangan membuat orang mengingat sesuatu dari satu layar untuk dipakai di layar berikutnya.',
@@ -48,8 +49,8 @@ window.I18N = {
     limH: 'Yang tidak dicakup hukum ini',
     lim1: 'Angka "7" tidak pasti. Angkanya tergantung jenis hal yang diingat, dan kebanyakan riset sekarang menyebut angkanya lebih dekat ke 4 kelompok.',
     lim2: 'Kelompok hanya membantu kalau bentuknya selalu sama. Kalau kelompoknya berubah dari layar ke layar, orang harus mengecek nomornya dari awal lagi.',
-    lim3: 'Di tes ini, salah ketik juga dihitung sebagai salah ingat, dan 6 percobaan itu sedikit, jadi anggap hasil kamu sebagai perkiraan kasar.',
+    lim3: 'Di tes ini, salah ketik juga dihitung sebagai salah ingat, dan 6 percobaan itu sedikit, jadi anggap hasilmu sebagai perkiraan kasar.',
     srcH: 'Sumber',
-    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun atau disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
+    foot: 'Semua teks dan contoh di sini kami tulis sendiri, dan apa pun yang kamu lakukan di halaman ini tidak dikirim ke mana pun dan tidak disimpan. <a href="../../" data-keep-lang>Semua hukum</a>'
   }
 };

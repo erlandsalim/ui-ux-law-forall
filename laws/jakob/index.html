@@ -31,6 +31,7 @@
 
     <div class="stage">
       <div class="phone jk" id="phone">
+        <button type="button" class="phone-start" id="startBtn"><span class="b pri" data-i18n="start">Start the test</span></button>
         <div class="app-bar"><span class="back" aria-hidden="true">‹</span><span data-i18n="scrTitle">Confirm payment</span></div>
         <div class="jk-pay"><div class="k" data-i18n="scrTo">Pay to Toko Sinar</div><div class="amt num">Rp150.000</div></div>
         <div class="jk-lbl k" data-i18n="scrPin">Enter your 6-digit PIN</div>
@@ -43,7 +44,6 @@
       <div class="side">
         <p class="status" id="status" aria-live="polite"></p>
         <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-        <div class="row"><button type="button" class="b pri" id="startBtn" data-i18n="start">Start the test</button></div>
         <p class="k" data-i18n="note">Don't worry, your taps stay on your device.</p>
       </div>
     </div>
@@ -53,7 +53,7 @@
       <p class="summary" id="summary"></p>
       <div class="chart" id="chart"></div>
       <p class="k" data-i18n="chartKey">Each bar is your average time, and each dot is one PIN.</p>
-      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="b" id="again" data-i18n="again">Try again</button><a class="b pri" href="../miller/" data-keep-lang><span data-i18n="nextBtn">Next law</span>&nbsp;<span aria-hidden="true">→</span></a></div>
     </section>
 
     <h2 data-i18n="fH">Why there's no formula</h2>
@@ -87,6 +87,11 @@
       <li>Shihab, K. <a href="https://keanshihab.medium.com/20-law-of-ux-explained-discussed-in-indonesia-4e71cd20bc5e">20 Law of UX explained &amp; discussed in Indonesia</a>. Medium.</li>
       <li>Yablonski, J. (2020). <i>Laws of UX</i>, chapter 1. O'Reilly Media.</li>
     </ul>
+    <a class="next" href="../miller/" data-keep-lang>
+      <span class="k" data-i18n="nextK">Next law</span>
+      <b data-i18n="nextN">Miller's law</b>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer>
