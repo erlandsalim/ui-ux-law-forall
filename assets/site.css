@@ -227,3 +227,13 @@ td.r,th.r{text-align:right}
 /* Peak-end: progress */
 .pe-bar{height:10px;border-radius:5px;background:var(--well);overflow:hidden;margin:14px 0 6px}
 .pe-bar i{display:block;height:100%;width:0;background:var(--ink)}
+
+/* Next law card at the end of each law page */
+.next{position:relative;display:block;margin-top:56px;padding:18px 48px 18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none}
+.next:hover{border-color:var(--ink)}
+.next:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.next b{display:block;font-weight:500;font-size:18px}
+.next .arr{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:20px}
+@media (max-width:560px){.next{margin-top:40px}}
+/* Idle: no status text, so don't keep an empty gap above or beside the demo */
+.stage:has(#startBtn:not([hidden])) .status:empty{display:none}
